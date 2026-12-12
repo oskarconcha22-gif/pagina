@@ -33,6 +33,11 @@
       padding: 0;
     }
 
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-sand);
@@ -40,7 +45,9 @@
       background-size: 24px 24px;
       color: var(--ink);
       line-height: 1.6;
+      max-width: 100%;
       overflow-x: hidden;
+      position: relative;
       padding-bottom: 84px;
       -webkit-font-smoothing: antialiased;
     }
@@ -79,6 +86,7 @@
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.12rem;
       letter-spacing: 0.06em;
+      width: 100%;
     }
 
     .marquee-track {
@@ -100,6 +108,7 @@
       backdrop-filter: blur(10px);
       border-bottom: var(--border);
       padding: 10px 0;
+      width: 100%;
     }
 
     .nav-inner {
@@ -155,6 +164,10 @@
       flex-shrink: 0;
     }
 
+    .nav-menu-trigger {
+      display: none;
+    }
+
     /* Neo-Brutalist Buttons */
     .btn {
       display: inline-flex;
@@ -171,6 +184,7 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
       user-select: none;
       white-space: nowrap;
+      max-width: 100%;
     }
 
     .btn:hover {
@@ -233,6 +247,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      width: 100%;
     }
 
     .sticker {
@@ -249,14 +264,16 @@
       letter-spacing: 0.02em;
       margin-bottom: 14px;
       transform: rotate(-1.5deg);
+      max-width: 100%;
     }
 
     .hero-title {
-      font-size: clamp(3rem, 9vw, 6.2rem);
+      font-size: clamp(2.15rem, 8.8vw, 6.2rem);
       line-height: 0.94;
       color: #FFFFFF;
       text-shadow: 4px 4px 0px var(--ink);
       margin-bottom: 14px;
+      word-wrap: break-word;
     }
 
     .hero-title span {
@@ -293,6 +310,7 @@
       border-radius: 12px;
       font-size: 0.84rem;
       font-weight: 700;
+      max-width: 100%;
     }
 
     .info-pill.alert {
@@ -304,7 +322,7 @@
     /* Countdown */
     .countdown-row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(68px, 105px));
+      grid-template-columns: repeat(4, minmax(64px, 105px));
       justify-content: center;
       gap: 10px;
       margin-bottom: 26px;
@@ -315,7 +333,8 @@
       border: var(--border);
       box-shadow: var(--shadow-sm);
       border-radius: 16px;
-      padding: 12px 8px;
+      padding: 12px 6px;
+      min-width: 0;
     }
 
     .cd-val {
@@ -367,7 +386,7 @@
     }
 
     .sec-head h2 {
-      font-size: clamp(2rem, 5.2vw, 3.3rem);
+      font-size: clamp(1.85rem, 5.2vw, 3.3rem);
       line-height: 1.04;
       color: var(--ink);
       margin-bottom: 8px;
@@ -384,14 +403,18 @@
     /* Cards & Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
       gap: 22px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 20px;
+    }
+
+    .grid-2 > *, .grid-3 > * {
+      min-width: 0;
     }
 
     .neo-card {
@@ -401,6 +424,8 @@
       border-radius: 22px;
       padding: 22px;
       transition: transform 0.18s ease;
+      min-width: 0;
+      width: 100%;
     }
 
     .neo-card:hover {
@@ -432,6 +457,7 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
+      min-width: 0;
     }
 
     .avatar-option:hover {
@@ -482,6 +508,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      width: 100%;
     }
 
     .vip-pass {
@@ -593,6 +620,7 @@
       border-radius: 8px;
       font-size: 0.76rem;
       font-weight: 800;
+      max-width: 100%;
     }
 
     .pass-motto {
@@ -610,6 +638,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       font-size: 0.72rem;
       font-weight: 800;
     }
@@ -674,6 +703,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .game-guide summary::-webkit-details-marker {
@@ -683,6 +713,7 @@
     .game-guide summary::after {
       content: "▼";
       font-size: 0.72rem;
+      flex-shrink: 0;
     }
 
     .game-guide[open] summary::after {
@@ -704,6 +735,7 @@
     /* Playing Card (Copa del Rey) */
     .king-card {
       max-width: 360px;
+      width: 100%;
       margin: 0 auto 18px;
       background: #FFFFFF;
       border: 4px solid var(--ink);
@@ -742,8 +774,8 @@
     /* Roulette */
     .wheel-wrap {
       position: relative;
-      width: 300px;
-      height: 300px;
+      width: min(100%, 300px);
+      aspect-ratio: 1 / 1;
       margin: 0 auto 18px;
     }
 
@@ -761,8 +793,8 @@
     }
 
     #wheel-canvas {
-      width: 300px;
-      height: 300px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       border: 4px solid var(--ink);
       box-shadow: 6px 6px 0px var(--ink);
@@ -784,7 +816,7 @@
     /* Scoreboard */
     .score-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
       gap: 14px;
     }
 
@@ -807,7 +839,7 @@
     /* Juegos Presenciales Grid */
     .venue-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
       gap: 14px;
       text-align: left;
     }
@@ -883,6 +915,7 @@
       cursor: pointer;
       transition: transform 0.18s ease, font-size 0.18s ease, padding 0.18s ease;
       z-index: 5;
+      max-width: 100%;
     }
 
     .excuse-box {
@@ -916,6 +949,7 @@
 
     input[type="text"], select, textarea {
       width: 100%;
+      min-width: 0;
       padding: 11px 13px;
       border: 2.5px solid var(--ink);
       border-radius: 12px;
@@ -931,7 +965,29 @@
       background: #FEF9C3;
     }
 
-    /* Timeline */
+    .inline-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .inline-input-row input,
+    .inline-input-row select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inline-input-row .btn {
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       CRONOGRAMA (DESKTOP INTACTO + RESPONSIVE PRO MÓVIL/IPAD)
+       ========================================================= */
+    .tl-filter-bar {
+      display: none;
+    }
+
     .tl-list {
       max-width: 820px;
       margin: 0 auto;
@@ -950,6 +1006,11 @@
       box-shadow: var(--shadow-sm);
       border-radius: 18px;
       padding: 14px 18px;
+      min-width: 0;
+    }
+
+    .tl-row.tl-hidden {
+      display: none !important;
     }
 
     .tl-time {
@@ -1001,6 +1062,7 @@
       box-shadow: var(--shadow);
       border-radius: 22px;
       padding: 24px;
+      min-width: 0;
     }
 
     .yape-num-pill {
@@ -1010,10 +1072,11 @@
       border: 3px solid var(--ink);
       box-shadow: 4px 4px 0px var(--ink);
       font-family: 'Anton', sans-serif;
-      font-size: 2.15rem;
+      font-size: clamp(1.65rem, 6.5vw, 2.15rem);
       padding: 6px 18px;
       border-radius: 14px;
       margin: 10px 0;
+      max-width: 100%;
     }
 
     /* Map */
@@ -1058,6 +1121,7 @@
       padding: 9px 12px;
       font-size: 0.84rem;
       font-weight: 600;
+      word-break: break-word;
     }
 
     /* Pop-up Modal System */
@@ -1109,10 +1173,34 @@
       justify-content: center;
     }
 
-    /* Mobile Bottom Dock */
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quick-nav-grid a {
+      background: #FFF9EC;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-align: center;
+      transition: transform 0.12s ease;
+    }
+
+    .quick-nav-grid a:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Mobile & Tablet Bottom Dock */
     .mobile-dock {
       position: fixed;
-      bottom: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 95;
@@ -1120,9 +1208,12 @@
       border: 2.5px solid #FFFFFF;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       border-radius: 999px;
-      padding: 6px 10px;
+      padding: 6px 8px;
       display: none;
-      gap: 5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: min(94vw, 460px);
     }
 
     .mobile-dock a, .mobile-dock button {
@@ -1132,10 +1223,12 @@
       font-family: inherit;
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 7px 10px;
+      padding: 7px 9px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
+      text-align: center;
+      flex: 1;
     }
 
     .mobile-dock a.dock-hot {
@@ -1157,6 +1250,7 @@
       border-radius: 12px;
       font-weight: 800;
       font-size: 0.88rem;
+      max-width: calc(100vw - 32px);
       transform: translateX(140%);
       transition: transform 0.25s ease;
     }
@@ -1179,7 +1273,7 @@
 
     .dtmf-panel {
       display: none;
-      width: 268px;
+      width: min(268px, calc(100vw - 24px));
       background: #FFFFFF;
       border: var(--border);
       box-shadow: var(--shadow-sm);
@@ -1264,17 +1358,435 @@
       pointer-events: none;
     }
 
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .tl-row { grid-template-columns: 1fr; gap: 6px; }
-      .avatar-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-      .dtmf-float-wrap {
-        right: 12px;
-        bottom: 72px;
+    /* =========================================================
+       IPAD Y TABLETS (768px – 1024px)
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
       }
+
+      .nav-menu-trigger {
+        display: inline-flex;
+      }
+
+      .mobile-dock {
+        display: flex;
+      }
+
+      .dtmf-float-wrap {
+        right: 14px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Filtros rápidos del Cronograma visibles en iPad y Celular */
+      .tl-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        max-width: 820px;
+        margin: 0 auto 18px;
+      }
+
+      .tl-filter-btn {
+        background: #FFFFFF;
+        border: 2.5px solid var(--ink);
+        box-shadow: 3px 3px 0px var(--ink);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--ink);
+        cursor: pointer;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+
+      .tl-filter-btn.active {
+        background: var(--ink);
+        color: var(--sun);
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .container {
+        padding: 0 22px;
+      }
+
+      .hero-poster {
+        padding: 32px 26px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Cronograma en 2 columnas limpias para aprovechar el ancho de iPad */
+      .tl-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        max-width: 100%;
+      }
+
+      .tl-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        align-items: start;
+        padding: 15px 16px;
+      }
+
+      .tl-time {
+        width: fit-content;
+        font-size: 1.05rem;
+        padding: 4px 11px;
+      }
+
+      .tl-row[data-day="vie"] .tl-time {
+        background: var(--pool);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+
+      .tl-row[data-day="dom"] .tl-time {
+        background: var(--mint);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+    }
+
+    /* =========================================================
+       CELULARES (<= 768px)
+       ========================================================= */
+    @media (max-width: 768px) {
+      :root {
+        --shadow: 4px 4px 0px #111827;
+        --shadow-sm: 3px 3px 0px #111827;
+        --shadow-lg: 6px 6px 0px #111827;
+      }
+
+      body {
+        padding-bottom: 92px;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      /* Evita auto-zoom de Safari en iPhone al tocar inputs */
+      input[type="text"], select, textarea {
+        font-size: 16px;
+        padding: 10px 12px;
+      }
+
+      /* Navbar móvil compacto y sin empujar bordes */
+      .navbar {
+        padding: 8px 0;
+      }
+
+      .nav-inner {
+        gap: 6px;
+      }
+
+      .brand {
+        font-size: 0.86rem;
+        padding: 5px 8px;
+        gap: 4px;
+      }
+
+      .nav-actions {
+        gap: 5px;
+      }
+
+      .nav-actions .btn-sm {
+        padding: 6px 8px;
+        font-size: 0.72rem;
+      }
+
+      /* Hero adaptado a móvil */
+      .hero {
+        padding: 20px 0 28px;
+      }
+
+      .hero-poster {
+        padding: 24px 14px;
+        border-radius: 22px;
+      }
+
+      .sticker {
+        font-size: 0.72rem;
+        padding: 5px 11px;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 9.2vw, 3rem);
+        text-shadow: 3px 3px 0px var(--ink);
+      }
+
+      .hero-lead {
+        padding: 13px 14px;
+        font-size: 0.9rem;
+        line-height: 1.52;
+      }
+
+      .info-pill {
+        font-size: 0.77rem;
+        padding: 7px 11px;
+      }
+
+      .countdown-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+      }
+
+      .cd-box {
+        padding: 10px 4px;
+        border-radius: 13px;
+      }
+
+      .cd-val {
+        font-size: 1.65rem;
+      }
+
+      .cd-lbl {
+        font-size: 0.63rem;
+      }
+
+      .hero-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        padding: 11px 10px;
+        font-size: 0.8rem;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      /* Tarjetas y grillas */
+      .neo-card {
+        padding: 17px 15px;
+        border-radius: 18px;
+      }
+
+      .neo-card h3 {
+        font-size: 1.42rem;
+      }
+
+      /* Avatar grid y Credencial VIP en celular */
+      .avatar-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .avatar-option {
+        padding: 6px 2px;
+        border-radius: 11px;
+      }
+
+      .avatar-option svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .avatar-option span {
+        font-size: 0.61rem;
+      }
+
+      .vip-pass {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      .pass-header {
+        font-size: 0.88rem;
+        padding: 5px 10px;
+      }
+
+      .pass-name {
+        font-size: 1.45rem;
+      }
+
+      .pass-footer {
+        font-size: 0.66rem;
+      }
+
+      /* Pestañas de Juegos ordenadas en grilla táctil */
+      .game-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .game-tabs .tab-btn {
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        line-height: 1.2;
+      }
+
+      .game-tabs .tab-btn:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .king-card {
+        padding: 18px 14px;
+      }
+
+      .card-center-suit {
+        font-size: 3.3rem;
+      }
+
+      .card-rule-title {
+        font-size: 1.35rem;
+      }
+
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .score-num {
+        font-size: 2.35rem;
+      }
+
+      /* =======================================================
+         CRONOGRAMA EN CELULAR: LÍNEA DE TIEMPO COMPACTA Y VISUAL
+         ======================================================= */
+      .tl-filter-bar {
+        gap: 6px;
+      }
+
+      .tl-filter-btn {
+        padding: 6px 11px;
+        font-size: 0.75rem;
+      }
+
+      .tl-list {
+        position: relative;
+        padding-left: 20px;
+        gap: 10px;
+      }
+
+      .tl-list::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 14px;
+        bottom: 14px;
+        width: 3px;
+        background: var(--ink);
+        border-radius: 3px;
+      }
+
+      .tl-row {
+        position: relative;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 13px;
+        border-radius: 15px;
+        font-size: 0.87rem;
+        line-height: 1.45;
+      }
+
+      .tl-row::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 17px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--sun);
+        border: 3px solid var(--ink);
+        z-index: 2;
+      }
+
+      .tl-row[data-day="vie"]::before {
+        background: var(--pool);
+      }
+
+      .tl-row[data-day="sab"]::before {
+        background: var(--fire);
+      }
+
+      .tl-row[data-day="dom"]::before {
+        background: var(--mint);
+      }
+
+      .tl-time {
+        display: inline-block;
+        width: fit-content;
+        font-size: 0.94rem;
+        padding: 3px 10px;
+        border-radius: 8px;
+        text-align: left;
+      }
+
+      .tl-row[data-day="vie"] .tl-time {
+        background: var(--pool);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+
+      .tl-row[data-day="dom"] .tl-time {
+        background: var(--mint);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+
+      /* Movilidad, Mapas, Muros y Yape */
+      .carpool-top-inputs {
+        grid-template-columns: 1fr !important;
+      }
+
+      .map-frame {
+        height: 230px;
+      }
+
+      .yape-card {
+        padding: 18px 15px;
+      }
+
+      .modal-box {
+        padding: 20px 15px;
+        border-radius: 20px;
+      }
+
+      .dtmf-float-wrap {
+        right: 10px;
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+      }
+
       .dtmf-circle-btn {
-        width: 52px;
-        height: 52px;
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand-full {
+        display: none;
+      }
+      .brand-short {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 391px) {
+      .brand-full {
+        display: inline;
+      }
+      .brand-short {
+        display: none;
       }
     }
   </style>
@@ -1292,7 +1804,10 @@
   <!-- NAVBAR EN UNA SOLA LÍNEA LIMPIA -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#inicio" class="brand">🏆 ALCOHOLIMPIADAS OSKAR</a>
+      <a href="#inicio" class="brand">
+        <span class="brand-full">🏆 ALCOHOLIMPIADAS OSKAR</span>
+        <span class="brand-short">🏆 OSKAR 27</span>
+      </a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#credencial">Credencial VIP</a>
         <a href="#juegos">Juegos & Shots</a>
@@ -1304,8 +1819,9 @@
         <a href="#regalos">Regalos</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="btn btn-sun btn-sm nav-menu-trigger" onclick="openModal('nav-modal')">☰ Menú</button>
         <button type="button" class="btn btn-white btn-sm" onclick="openModal('rules-modal')">📜 Reglas</button>
-        <a href="#confirmar" class="btn btn-fire btn-sm">Confirmar / Yape 💸</a>
+        <a href="#confirmar" class="btn btn-fire btn-sm">Confirmar 💸</a>
       </div>
     </div>
   </header>
@@ -1437,7 +1953,7 @@
             </div>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; width: 100%;">
             <button type="button" class="btn btn-mint" onclick="downloadPassPNG()">📸 Descargar Credencial (PNG)</button>
             <button type="button" class="btn btn-white" onclick="randomPass()">🎲 Aleatorio</button>
           </div>
@@ -1517,7 +2033,7 @@
             Agrega los nombres de quienes están en la ronda para personalizar los retos y votaciones:
           </p>
 
-          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <div class="inline-input-row" style="margin-bottom: 10px;">
             <input type="text" id="player-name-input" placeholder="Nombre del jugador..." />
             <button type="button" class="btn btn-sun btn-sm" onclick="addPlayer()">+ Añadir</button>
           </div>
@@ -1526,7 +2042,7 @@
 
           <div id="chaos-card" style="background: var(--pool); border: var(--border); box-shadow: var(--shadow-sm); border-radius: 20px; padding: 26px 20px; margin-bottom: 16px; min-height: 155px; display: flex; flex-direction: column; justify-content: center;">
             <span id="chaos-badge" style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;">MODO RONDA</span>
-            <div id="chaos-text" style="font-family: 'Anton', sans-serif; font-size: 1.5rem; line-height: 1.24; margin-top: 8px;">
+            <div id="chaos-text" style="font-family: 'Anton', sans-serif; font-size: 1.45rem; line-height: 1.24; margin-top: 8px;">
               Presiona «Siguiente Reto» para encender la ronda 🔥
             </div>
           </div>
@@ -1543,7 +2059,7 @@
             <li>Ideal para abrir el brindis cumpleañero o desempatar duelos con buena onda.</li>
             <li>Tiene gajos para tomar, para <strong>regalar un shot a alguien más</strong> y <strong>2 gajos salvavidas</strong> por si hoy quieres ir tranqui:</li>
           </ul>
-          <div id="wheel-guide-list" style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px;"></div>
+          <div id="wheel-guide-list" style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px;"></div>
         </details>
 
         <h3>🎡 Ruleta Física de Shots & Brindis</h3>
@@ -1556,7 +2072,7 @@
           <canvas id="wheel-canvas" width="640" height="640"></canvas>
         </div>
 
-        <div id="wheel-result" style="font-family: 'Anton', sans-serif; font-size: 1.48rem; color: var(--fire); min-height: 36px; margin-bottom: 8px;">
+        <div id="wheel-result" style="font-family: 'Anton', sans-serif; font-size: 1.45rem; color: var(--fire); min-height: 36px; margin-bottom: 8px;">
           ¡Gira la ruleta olímpica!
         </div>
 
@@ -1698,46 +2214,54 @@
 
       <!-- BANNER COMPACTO QUE ABRE EL POP-UP DE REGLAS -->
       <div style="max-width: 820px; margin: 0 auto 22px; background: var(--sun); border: var(--border); box-shadow: var(--shadow-sm); border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-        <div style="font-weight: 800; font-size: 0.92rem;">
+        <div style="font-weight: 800; font-size: 0.92rem; flex: 1; min-width: 200px;">
           📜 <strong>Antes de arrancar:</strong> Échale un ojo rápido a las Reglas de Oro de la Juerga (buena vibra, cero peleas y seguridad).
         </div>
         <button type="button" class="btn btn-white btn-sm" onclick="openModal('rules-modal')">Ver Reglas de Oro 👀</button>
       </div>
 
-      <div class="tl-list">
-        <div class="tl-row">
+      <!-- FILTRO POR DÍA PARA CELULAR Y IPAD (OCULTO EN COMPUTADORA) -->
+      <div class="tl-filter-bar" role="tablist" aria-label="Filtrar cronograma por día">
+        <button type="button" class="tl-filter-btn active" onclick="filterTimeline('all', this)">📋 Todo el Finde</button>
+        <button type="button" class="tl-filter-btn" onclick="filterTimeline('vie', this)">🛏️ Vie 15</button>
+        <button type="button" class="tl-filter-btn" onclick="filterTimeline('sab', this)">🔥 Sáb 16 (Central)</button>
+        <button type="button" class="tl-filter-btn" onclick="filterTimeline('dom', this)">☀️ Dom 17</button>
+      </div>
+
+      <div class="tl-list" id="timeline-list">
+        <div class="tl-row" data-day="vie">
           <div class="tl-time">VIE 15 • TARDE</div>
           <div><strong>Previa Team Bungalow 🛏️:</strong> Check-in frente a la piscina, abastecimiento de refri/cocina y previa chill.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">SÁB 16 • 10:00 AM</div>
           <div><strong>Salida desde San Borja 🚐:</strong> Punto de encuentro de la minivan privada rumbo al Km 27 (25–30 min aprox.).</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">11:30 AM</div>
           <div><strong>Llegada a Solimar & Carpas ⛺:</strong> Instalación de <em>Supervivientes del Césped</em> en el campo gigante y apertura de chelas.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">12:30 PM</div>
           <div><strong>Inauguración, Ruleta & Piscina 🏆:</strong> Formación de equipos de colores, giro de Ruleta de Shots para empilarnos y chapuzón.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">02:30 PM</div>
           <div><strong>¡Gran Cilindrada y Raspadillas! 🍖🍧:</strong> Pollo al cilindro, hot dogs especiales, ensalada y raspadillas.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">04:30 PM</div>
           <div><strong>Vóley, Costales & Quemados en Césped 🏐:</strong> Ronda decisiva en cancha y área verde para definir al campeón de los 27 de Oskar.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">07:30 PM</div>
           <div><strong>Premiación y Fogata 🔥:</strong> Coronación del equipo ganador en el Medallero, brindis cumpleañero y fogata nocturna.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="sab">
           <div class="tl-time">09:30 PM - AM</div>
           <div><strong>Karaoke con Proyector & Juerga 🎤:</strong> Luces, parlante y temazos hasta que el cuerpo aguante.</div>
         </div>
-        <div class="tl-row">
+        <div class="tl-row" data-day="dom">
           <div class="tl-time">DOM 17 • AM</div>
           <div><strong>Desayuno y Retorno ☀️:</strong> Último chapuzón, recogida de campamento y vuelta a Lima.</div>
         </div>
@@ -1811,24 +2335,24 @@
           <p style="font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 12px;">
             ¿Vienes en auto y tienes espacio? Publica cuántos asientos libres tienes para ayudar a que más patas lleguen al tono:
           </p>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <div class="carpool-top-inputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
             <input type="text" id="car-driver" placeholder="Tu nombre..." />
             <input type="text" id="car-origin" placeholder="Distrito de salida..." />
           </div>
-          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <div class="inline-input-row" style="margin-bottom: 10px;">
             <select id="car-seats">
               <option value="1 asiento libre">1 asiento libre</option>
               <option value="2 asientos libres">2 asientos libres</option>
               <option value="3 asientos libres">3 asientos libres</option>
               <option value="4 asientos libres">4 asientos libres</option>
             </select>
-            <button type="button" class="btn btn-mint btn-sm" onclick="addCarpool()">+ Publicar Carro</button>
+            <button type="button" class="btn btn-mint btn-sm" onclick="addCarpool()">+ Publicar</button>
           </div>
 
           <div class="wall-feed" id="carpool-feed" style="max-height: 165px;"></div>
 
           <div style="margin-top: 10px;">
-            <button type="button" class="btn btn-white btn-sm" style="width: 100%;" onclick="openCarpoolModal()">
+            <button type="button" class="btn btn-white btn-sm" style="width: 100%; white-space: normal;" onclick="openCarpoolModal()">
               📋 Ver Todos los Carros Publicados (<span id="carpool-count">0</span>)
             </button>
           </div>
@@ -1841,13 +2365,13 @@
             La minivan es <strong>aparte</strong>, pensada exclusivamente para quienes no tienen auto o por si se llenan los asientos de los carros (~<strong>S/ 25–30</strong> ida y vuelta desde San Borja).
           </p>
           <div style="display: flex; flex-direction: column; gap: 9px;">
-            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20no%20tengo%20forma%20de%20ir%20en%20carro%2C%20j%C3%BAntame%20dentro%20de%20la%20minivan%20por%20favor%20%F0%9F%9A%90" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
+            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20no%20tengo%20forma%20de%20ir%20en%20carro%2C%20j%C3%BAntame%20dentro%20de%20la%20minivan%20por%20favor%20%F0%9F%9A%90" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="white-space: normal; text-align: center;">
               🚐 Júntame en la Minivan (No tengo movilidad)
             </a>
-            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20ponme%20en%20lista%20de%20espera%20por%20si%20alguien%20abre%20espacio%20en%20su%20carro%20%F0%9F%9A%97" target="_blank" rel="noopener" class="btn btn-sun btn-sm">
+            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20ponme%20en%20lista%20de%20espera%20por%20si%20alguien%20abre%20espacio%20en%20su%20carro%20%F0%9F%9A%97" target="_blank" rel="noopener" class="btn btn-sun btn-sm" style="white-space: normal; text-align: center;">
               ⏳ Ponme en Lista de Espera (Si alguien abre espacio en carro)
             </a>
-            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20agrégame%20al%20grupo%20general%20de%20ALCOHOLIMPIADAS%20OSKAR%20para%20coordinar%20movilidad%20%F0%9F%8F%86" target="_blank" rel="noopener" class="btn btn-white btn-sm">
+            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20agrégame%20al%20grupo%20general%20de%20ALCOHOLIMPIADAS%20OSKAR%20para%20coordinar%20movilidad%20%F0%9F%8F%86" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="white-space: normal; text-align: center;">
               💬 Ir al Grupo General de WhatsApp
             </a>
           </div>
@@ -1976,6 +2500,7 @@
           </div>
         </div>
       </div>
+
       <!-- PLAYLIST + MURO DE RETOS Y FOTOS -->
       <div class="grid-2">
         <div class="neo-card" id="spotify-karaoke-card">
@@ -1994,13 +2519,13 @@
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy">
           </iframe>
-          <div style="display: flex; gap: 8px;">
+          <div class="inline-input-row">
             <input type="text" id="song-in" placeholder="Canción o artista para karaoke..." />
             <button type="button" class="btn btn-sun btn-sm" onclick="addSong()">+ Poner</button>
           </div>
           <div class="wall-feed" id="songs-feed"></div>
           <div style="margin-top: 12px;">
-            <button type="button" class="btn btn-sun btn-sm" style="width: 100%;" onclick="openForumModal('songs')">
+            <button type="button" class="btn btn-sun btn-sm" style="width: 100%; white-space: normal;" onclick="openForumModal('songs')">
               📋 VER FORO COMPLETO DE TEMAZOS (<span id="songs-count">0</span>)
             </button>
           </div>
@@ -2014,16 +2539,16 @@
           <div class="field" style="margin-bottom: 8px;">
             <input type="text" id="idea-user" placeholder="Tu nombre (obligatorio)..." />
           </div>
-          <div style="display: flex; gap: 8px;">
+          <div class="inline-input-row">
             <input type="text" id="idea-msg" placeholder="Ej. Carrera de carretillas con vaso lleno..." />
             <button type="button" class="btn btn-pool btn-sm" onclick="addIdea()">Enviar</button>
           </div>
           <div class="wall-feed" id="ideas-feed"></div>
           <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
-            <button type="button" class="btn btn-pool btn-sm" style="width: 100%;" onclick="openForumModal('ideas')">
+            <button type="button" class="btn btn-pool btn-sm" style="width: 100%; white-space: normal;" onclick="openForumModal('ideas')">
               📋 VER FORO COMPLETO DE RETOS Y OPINIONES (<span id="ideas-count">0</span>)
             </button>
-            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20aquí%20mando%20fotos%20para%20el%20álbum%20de%20las%20Alcoholimpiadas%20%F0%9F%93%B8" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="width: 100%;">📸 Enviar Fotos al Álbum Oficial</a>
+            <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20aquí%20mando%20fotos%20para%20el%20álbum%20de%20las%20Alcoholimpiadas%20%F0%9F%93%B8" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="width: 100%; white-space: normal;">📸 Enviar Fotos al Álbum Oficial</a>
           </div>
         </div>
       </div>
@@ -2043,11 +2568,11 @@
 
       <!-- PREGUNTA INTERACTIVA CON BOTÓN "NO" QUE SE ESCAPA Y SE ACHICA -->
       <div class="rsvp-choice-box" id="choice-box">
-        <h3 style="font-size: 1.95rem;">🤔 Momento de la Verdad: ¿Vienes a los 27 de Oskar (Sáb 16 Ene)?</h3>
+        <h3 style="font-size: 1.85rem;">🤔 Momento de la Verdad: ¿Vienes a los 27 de Oskar (Sáb 16 Ene)?</h3>
         <p style="font-weight: 700; font-size: 0.93rem;">Elige con sabiduría... el sistema detecta excusas baratas 👀</p>
 
         <div class="no-arena" id="no-arena">
-          <button type="button" class="btn btn-mint" id="btn-yes-big" onclick="acceptInvite()" style="font-size: 1.02rem; padding: 14px 24px;">
+          <button type="button" class="btn btn-mint" id="btn-yes-big" onclick="acceptInvite()" style="font-size: 0.98rem; padding: 13px 20px; white-space: normal;">
             ¡SÍ, AHÍ ESTOY DE CABEZA! 🔥🏆
           </button>
           <button type="button" id="btn-no-dodge" onmouseover="dodgeNo(event)" ontouchstart="dodgeNo(event)" onclick="dodgeNo(event)">
@@ -2058,7 +2583,7 @@
 
       <!-- FORMULARIO DE ARRUGUE -->
       <div class="excuse-box" id="excuse-box">
-        <h3 style="font-size: 1.85rem; color: #BE123C;">🚨 DECLARACIÓN JURADA DE ARRUGUE OFICIAL 🚨</h3>
+        <h3 style="font-size: 1.75rem; color: #BE123C;">🚨 DECLARACIÓN JURADA DE ARRUGUE OFICIAL 🚨</h3>
         <p style="font-weight: 700; font-size: 0.91rem; margin-bottom: 14px;">
           Insististe tanto en apretar «No» que el botón se rindió. Si de verdad vas a fallar al juergón en Solimar, completa tu descargo oficial:
         </p>
@@ -2098,8 +2623,8 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
-          <button type="button" class="btn btn-mint" onclick="repentAndGo()">¡Me arrepentí! SÍ VOY A LAS ALCOHOLIMPIADAS 🔥</button>
-          <button type="button" class="btn btn-white" onclick="sendExcuseWA()">Enviar mi Excusa a Oskar por WhatsApp 😭</button>
+          <button type="button" class="btn btn-mint" style="white-space: normal;" onclick="repentAndGo()">¡Me arrepentí! SÍ VOY A LAS ALCOHOLIMPIADAS 🔥</button>
+          <button type="button" class="btn btn-white" style="white-space: normal;" onclick="sendExcuseWA()">Enviar mi Excusa a Oskar por WhatsApp 😭</button>
         </div>
       </div>
 
@@ -2162,7 +2687,7 @@
             </select>
           </div>
 
-          <button type="button" class="btn btn-wa" style="width: 100%;" onclick="sendRSVP()">
+          <button type="button" class="btn btn-wa" style="width: 100%; white-space: normal;" onclick="sendRSVP()">
             Confirmar Asistencia por WhatsApp 🚀
           </button>
         </div>
@@ -2180,8 +2705,31 @@
   </footer>
 
   <!-- =========================================================
-       MODALES POP-UP (REGLAS, CREDENCIAL PNG, FORO COMPLETO, CAMPEÓN)
+       MODALES POP-UP (MENÚ RÁPIDO, REGLAS, CREDENCIAL PNG, FORO, CAMPEÓN)
        ========================================================= -->
+
+  <!-- POP-UP 0: MENÚ RÁPIDO PARA CELULAR E IPAD -->
+  <div class="modal-overlay" id="nav-modal" onclick="closeModalOnBg(event, 'nav-modal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('nav-modal')">✕</button>
+      <span class="sticker" style="background: var(--sun);">Navegación Rápida</span>
+      <h3 style="font-size: 1.9rem; margin-bottom: 4px;">🧭 Ir a una Sección</h3>
+      <p style="font-size: 0.85rem; font-weight: 600; color: var(--ink-soft);">Salta directo a cualquier parte de las Alcoholimpiadas:</p>
+      <div class="quick-nav-grid">
+        <a href="#credencial" onclick="closeModal('nav-modal')">🪪 Credencial VIP</a>
+        <a href="#juegos" onclick="closeModal('nav-modal')">🎮 Juegos & Shots</a>
+        <a href="#programa" onclick="closeModal('nav-modal')">🗓️ Cronograma</a>
+        <a href="#cuotas" onclick="closeModal('nav-modal')">🛏️ Bungalow y Cuota</a>
+        <a href="#movilidad" onclick="closeModal('nav-modal')">🚐 Movilidad</a>
+        <a href="#comunidad" onclick="closeModal('nav-modal')">💬 Comunidad WA</a>
+        <a href="#ubicacion" onclick="closeModal('nav-modal')">📍 Solimar Km 27</a>
+        <a href="#regalos" onclick="closeModal('nav-modal')">🎁 Lista de Regalos</a>
+      </div>
+      <div style="margin-top: 12px;">
+        <a href="#confirmar" class="btn btn-fire" style="width: 100%;" onclick="closeModal('nav-modal')">🔥 Confirmar Asistencia y Yape</a>
+      </div>
+    </div>
+  </div>
 
   <!-- POP-UP 1: REGLAS DE ORO DE LA JUERGA (SENCILLO, AMIGABLE Y CLARO) -->
   <div class="modal-overlay" id="rules-modal" onclick="closeModalOnBg(event, 'rules-modal')">
@@ -2208,7 +2756,7 @@
         </ul>
       </div>
 
-      <button type="button" class="btn btn-mint" style="width: 100%;" onclick="closeModal('rules-modal')">¡Entendido, a disfrutar los 27 de Oskar! 🔥</button>
+      <button type="button" class="btn btn-mint" style="width: 100%; white-space: normal;" onclick="closeModal('rules-modal')">¡Entendido, a disfrutar los 27 de Oskar! 🔥</button>
     </div>
   </div>
 
@@ -2242,8 +2790,8 @@
     <div class="modal-box" style="text-align: center; background: linear-gradient(155deg, #FFD60A 0%, #FFF9EC 100%);">
       <button type="button" class="modal-close" onclick="closeModal('winner-modal')">✕</button>
       <span class="sticker" style="background: var(--fire); color: #fff;">¡Juegos Finalizados!</span>
-      <h3 style="font-size: 2.2rem; margin: 6px 0;">🏆 ¡TENEMOS EQUIPO CAMPEÓN! 🏆</h3>
-      <div id="winner-team-name" style="font-family: 'Anton', sans-serif; font-size: 2.1rem; color: var(--fire); margin: 8px 0;">
+      <h3 style="font-size: 2.1rem; margin: 6px 0;">🏆 ¡TENEMOS EQUIPO CAMPEÓN! 🏆</h3>
+      <div id="winner-team-name" style="font-family: 'Anton', sans-serif; font-size: 2rem; color: var(--fire); margin: 8px 0;">
         🔴 EQUIPO ROJO
       </div>
       <div id="winner-team-pts" style="font-weight: 800; font-size: 1rem; margin-bottom: 14px;">
@@ -2256,12 +2804,12 @@
     </div>
   </div>
 
-  <!-- MOBILE BOTTOM DOCK -->
+  <!-- MOBILE & IPAD BOTTOM DOCK -->
   <nav class="mobile-dock" aria-label="Navegación rápida móvil">
     <a href="#credencial">🪪 Pase VIP</a>
     <a href="#juegos">🎮 Juegos</a>
-    <a href="#cuotas">🛏️ Bungalow</a>
-    <a href="#confirmar" class="dock-hot">🔥 Confirmar</a>
+    <a href="#programa">🗓️ Plan</a>
+    <a href="#confirmar" class="dock-hot">🔥 Ir</a>
   </nav>
 
   <!-- REPRODUCTOR NATIVO CONECTADO DIRECTAMENTE A dtmf.mp3 -->
@@ -2380,6 +2928,22 @@
         navigator.clipboard.writeText(num).catch(() => {});
       }
       showToast("📋 Yape copiado: 986 644 651");
+    }
+
+    /* =========================================================
+       FILTRO DE DÍAS DEL CRONOGRAMA (CELULAR / IPAD)
+       ========================================================= */
+    function filterTimeline(day, btn) {
+      document.querySelectorAll(".tl-filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll("#timeline-list .tl-row").forEach(row => {
+        if (day === "all" || row.getAttribute("data-day") === day) {
+          row.classList.remove("tl-hidden");
+        } else {
+          row.classList.add("tl-hidden");
+        }
+      });
     }
 
     /* =========================================================
@@ -2943,7 +3507,7 @@
       const maxPts = Math.max(...data.map(d => d.pts));
       box.innerHTML = data.map((t, i) => `
         <div class="score-card" style="background: ${t.bg};">
-          <div style="font-weight: 800; font-size: 0.95rem;">
+          <div style="font-weight: 800; font-size: 0.92rem;">
             ${t.pts > 0 && t.pts === maxPts ? "👑 " : ""}${t.name}
           </div>
           <div class="score-num">${t.pts}</div>
@@ -3010,17 +3574,17 @@
       const arena = document.getElementById("no-arena");
 
       if (noAttempts <= 4) {
-        const maxX = Math.max(20, arena.clientWidth - btnNo.offsetWidth - 24);
-        const maxY = Math.max(10, arena.clientHeight - btnNo.offsetHeight - 16);
+        const maxX = Math.max(16, arena.clientWidth - btnNo.offsetWidth - 20);
+        const maxY = Math.max(8, arena.clientHeight - btnNo.offsetHeight - 16);
         const randX = Math.floor(Math.random() * maxX) - maxX / 2;
         const randY = Math.floor(Math.random() * maxY) - maxY / 2;
-        const scale = Math.max(0.55, 1 - noAttempts * 0.11);
+        const scale = Math.max(0.62, 1 - noAttempts * 0.09);
 
         btnNo.style.transform = `translate(${randX}px, ${randY}px) scale(${scale})`;
         btnNo.textContent = noPhrases[noAttempts - 1];
-        btnYes.style.transform = `scale(${1 + noAttempts * 0.05})`;
+        btnYes.style.transform = `scale(${1 + noAttempts * 0.04})`;
       } else {
-        btnNo.style.transform = "scale(0.85)";
+        btnNo.style.transform = "scale(0.88)";
         btnNo.textContent = "Declaración de Arrugue abierta abajo 👇";
         document.getElementById("excuse-box").style.display = "block";
         document.getElementById("excuse-box").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3079,8 +3643,8 @@
         const waText = encodeURIComponent(`¡Hola Oskar! 🚗 Quiero pedir un asiento en el carro de ${c.driver} (${c.origin} • ${c.seats}) para ir al Club Solimar.`);
         return `
           <div class="wall-msg" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div><strong>🚗 ${esc(c.driver)}</strong> (${esc(c.origin)}) • <span style="color:var(--fire); font-weight:800;">${esc(c.seats)}</span></div>
-            <a href="https://wa.me/51986644651?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding:4px 9px; font-size:0.74rem;">Pedir Cupo</a>
+            <div style="min-width:0;"><strong>🚗 ${esc(c.driver)}</strong> (${esc(c.origin)}) • <span style="color:var(--fire); font-weight:800;">${esc(c.seats)}</span></div>
+            <a href="https://wa.me/51986644651?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding:4px 9px; font-size:0.74rem; flex-shrink:0;">Pedir Cupo</a>
           </div>
         `;
       }).join("");
@@ -3115,8 +3679,8 @@
           const waText = encodeURIComponent(`¡Hola Oskar! 🚗 Quiero pedir un asiento en el carro de ${c.driver} (${c.origin} • ${c.seats}).`);
           return `
             <div class="wall-msg" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-              <div><strong>🚗 ${esc(c.driver)}</strong> — Sale desde <strong>${esc(c.origin)}</strong> (${esc(c.seats)})</div>
-              <a href="https://wa.me/51986644651?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Pedir Cupo</a>
+              <div style="min-width:0;"><strong>🚗 ${esc(c.driver)}</strong> — Sale desde <strong>${esc(c.origin)}</strong> (${esc(c.seats)})</div>
+              <a href="https://wa.me/51986644651?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="flex-shrink:0;">Pedir Cupo</a>
             </div>
           `;
         }).join("");
@@ -3166,8 +3730,8 @@
         const waSong = encodeURIComponent(`¡Hola Oskar! 🎶 ${s.user} sugiere este temazo para la playlist de las Alcoholimpiadas: ${s.text}`);
         return `
           <div class="wall-msg" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div><strong>${esc(s.user)}:</strong> ${esc(s.text)}</div>
-            <a href="https://wa.me/51986644651?text=${waSong}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem;">📲 WA</a>
+            <div style="min-width: 0;"><strong>${esc(s.user)}:</strong> ${esc(s.text)}</div>
+            <a href="https://wa.me/51986644651?text=${waSong}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem; flex-shrink: 0;">📲 WA</a>
           </div>
         `;
       }).join("");
@@ -3176,8 +3740,8 @@
         const waIdea = encodeURIComponent(`¡Hola Oskar! 💬 ${i.user} dejó este reto/opinión para las Alcoholimpiadas: ${i.text}`);
         return `
           <div class="wall-msg" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div><strong>${esc(i.user)}:</strong> ${esc(i.text)}</div>
-            <a href="https://wa.me/51986644651?text=${waIdea}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem;">📲 WA</a>
+            <div style="min-width: 0;"><strong>${esc(i.user)}:</strong> ${esc(i.text)}</div>
+            <a href="https://wa.me/51986644651?text=${waIdea}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem; flex-shrink: 0;">📲 WA</a>
           </div>
         `;
       }).join("");
