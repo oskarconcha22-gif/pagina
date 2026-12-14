@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>ALCOHOLIMPIADAS OSKAR 🏆🔥 | Edición Verano 2027</title>
-  <meta name="description" content="Los 27 años de Oskar Alejandro Concha Villanueva este sábado 16 de enero en el Club Solimar (Km 27 Panamericana Sur). Credencial VIP, juegos de shots, cilindro, piscina, fogata y karaoke." />
+  <title>ALCOHOLIMPIADAS OSKAR 🏆🔥 | Festival de Verano 2027</title>
+  <meta name="description" content="Los 27 años de Oskar Alejandro Concha Villanueva este sábado 16 de enero en el Club Solimar (Km 27 Panamericana Sur). Tarjeta de Invitación VIP, juegos de shots, cilindro, piscina, fogata y karaoke." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +34,7 @@
     }
 
     html {
+      width: 100%;
       max-width: 100%;
       overflow-x: hidden;
     }
@@ -45,10 +46,11 @@
       background-size: 24px 24px;
       color: var(--ink);
       line-height: 1.6;
+      width: 100%;
       max-width: 100%;
       overflow-x: hidden;
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -99,7 +101,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Sticky Navbar — Una sola línea limpia y ordenada */
+    /* Sticky Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -185,6 +187,7 @@
       user-select: none;
       white-space: nowrap;
       max-width: 100%;
+      touch-action: manipulation;
     }
 
     .btn:hover {
@@ -440,13 +443,13 @@
     }
 
     /* =========================================================
-       1. GENERADOR DE CREDENCIALES VIP ANIMADAS
+       1. GENERADOR DE TARJETA DE INVITACIÓN VIP (ESTILO FESTIVAL LUXE)
        ========================================================= */
     .avatar-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 9px;
-      margin: 10px 0 16px;
+      margin: 10px 0 12px;
     }
 
     .avatar-option {
@@ -458,6 +461,10 @@
       cursor: pointer;
       transition: all 0.15s ease;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .avatar-option:hover {
@@ -485,6 +492,38 @@
       line-height: 1.15;
     }
 
+    .photo-crop-panel {
+      background: #E0F2FE;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .crop-sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .crop-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .crop-slider-row span:first-child {
+      min-width: 78px;
+    }
+
+    .crop-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--fire);
+    }
+
     @keyframes charBounce {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(3deg); }
@@ -501,8 +540,9 @@
     .anim-bounce { animation: charBounce 1.8s ease-in-out infinite; }
     .anim-wiggle { animation: charWiggle 1.6s ease-in-out infinite; }
     .anim-pulse  { animation: charPulse 1.5s ease-in-out infinite; }
+    .anim-none   { animation: none; }
 
-    /* VIP Lanyard Pass Preview */
+    /* VIP Invitation Card Preview — Luxury Festival Edition */
     .pass-stage {
       display: flex;
       flex-direction: column;
@@ -513,25 +553,42 @@
 
     .vip-pass {
       width: 100%;
-      max-width: 344px;
+      max-width: 372px;
       border: 4px solid var(--ink);
-      border-radius: 26px;
-      box-shadow: 10px 10px 0px var(--ink);
+      border-radius: 30px;
+      box-shadow: 11px 11px 0px var(--ink);
       background: linear-gradient(155deg, #FF5400 0%, #FFD60A 100%);
-      padding: 18px;
+      padding: 16px;
       position: relative;
       overflow: hidden;
       transition: transform 0.2s ease;
+    }
+
+    .vip-pass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 8px,
+          transparent 8px,
+          transparent 20px
+        );
+      pointer-events: none;
+      z-index: 0;
     }
 
     .vip-pass::after {
       content: "";
       position: absolute;
       inset: -50%;
-      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.42) 50%, transparent 60%);
+      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.48) 50%, transparent 58%);
       transform: rotate(25deg);
-      animation: holoShine 4.5s infinite linear;
+      animation: holoShine 4.8s infinite linear;
       pointer-events: none;
+      z-index: 3;
     }
 
     @keyframes holoShine {
@@ -539,108 +596,246 @@
       100% { transform: translateX(100%) rotate(25deg); }
     }
 
+    .vip-pass > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .lanyard-hole {
-      width: 54px;
-      height: 12px;
+      width: 58px;
+      height: 11px;
       background: var(--bg-sand);
       border: 3px solid var(--ink);
       border-radius: 999px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
     }
 
-    .pass-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .pass-invite-ribbon {
       background: var(--ink);
       color: var(--sun);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.05em;
+      border: 2.5px solid #FFD60A;
+      box-shadow: 4px 4px 0px rgba(17, 24, 39, 0.45);
+      border-radius: 16px;
+      padding: 9px 12px;
+      text-align: center;
+      margin-bottom: 9px;
+    }
+
+    .pass-invite-ribbon .ribbon-top {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pass-invite-ribbon .ribbon-main {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.42rem;
+      letter-spacing: 0.04em;
+      color: var(--sun);
+      line-height: 1.08;
+      margin-top: 3px;
+      text-shadow: 2px 2px 0px #000000;
+    }
+
+    .pass-party-vibe {
+      text-align: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
       margin-bottom: 14px;
     }
 
+    .pass-avatar-stage {
+      position: relative;
+      width: 154px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: center;
+    }
+
     .pass-avatar-box {
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 12px;
-      background: #FFFFFF;
-      border: 3.5px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      border-radius: 22px;
+      width: 146px;
+      height: 146px;
+      background: radial-gradient(circle at 50% 42%, #FFFDF7 0%, #FEF3C7 100%);
+      border: 4px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      border-radius: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      overflow: hidden;
     }
 
     .pass-avatar-box svg {
-      width: 102px;
-      height: 102px;
+      width: 118px;
+      height: 118px;
+    }
+
+    .pass-avatar-box canvas {
+      width: 138px;
+      height: 138px;
+      border-radius: 21px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .pass-avatar-box canvas:active {
+      cursor: grabbing;
+    }
+
+    .pass-vip-seal {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--sun);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2.5px 2.5px 0px var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      transform: rotate(9deg);
+      z-index: 3;
     }
 
     .pass-squad-pill {
       position: absolute;
-      bottom: -11px;
+      bottom: -12px;
       background: var(--ink);
       color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 0px var(--ink);
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 10px;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
+      max-width: 195px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 3;
     }
 
+    /* Ticket Stub Body */
     .pass-body {
       background: #FFFFFF;
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      padding: 14px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      border-radius: 22px;
+      padding: 15px 14px 13px;
       text-align: center;
-      margin-top: 14px;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    .pass-for-label {
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fire);
+      margin-bottom: 3px;
     }
 
     .pass-name {
       font-family: 'Anton', sans-serif;
-      font-size: 1.7rem;
-      line-height: 1.06;
+      font-size: 1.82rem;
+      line-height: 1.04;
       color: var(--ink);
       word-break: break-word;
     }
 
     .pass-role {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 7px;
       background: var(--pool);
-      border: 2px solid var(--ink);
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
+      border: 2.5px solid var(--ink);
+      box-shadow: 2.5px 2.5px 0px var(--ink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.73rem;
       font-weight: 800;
       max-width: 100%;
     }
 
+    .pass-motto-box {
+      margin-top: 10px;
+      background: #FFF9EC;
+      border: 2px solid rgba(17, 24, 39, 0.16);
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+
     .pass-motto {
-      margin-top: 8px;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--ink-soft);
       font-style: italic;
+      line-height: 1.38;
     }
 
     .pass-footer {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 2px dashed var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
+    }
+
+    .pass-barcode-strip {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(17, 24, 39, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-barcode-bars {
+      height: 16px;
+      max-width: 120px;
+      flex: 1;
+      background: repeating-linear-gradient(
+        90deg,
+        #111827 0px, #111827 2px,
+        transparent 2px, transparent 4px,
+        #111827 4px, #111827 5px,
+        transparent 5px, transparent 8px,
+        #111827 8px, #111827 11px,
+        transparent 11px, transparent 13px
+      );
+      opacity: 0.85;
+    }
+
+    .pass-serial-txt {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     /* =========================================================
@@ -664,6 +859,7 @@
       font-size: 0.85rem;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.14s ease;
+      touch-action: manipulation;
     }
 
     .tab-btn:hover {
@@ -813,20 +1009,64 @@
       color: var(--ink);
     }
 
-    /* Scoreboard */
+    /* Scoreboard (Medallero en Vivo) */
+    #panel-scores {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #DCFCE7;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
     .score-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
     }
 
     .score-card {
       border: var(--border);
       box-shadow: var(--shadow-sm);
       border-radius: 18px;
-      padding: 16px;
+      padding: 16px 12px;
       text-align: center;
       color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .score-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      line-height: 1.25;
+      min-height: 2.4em;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      word-break: break-word;
     }
 
     .score-num {
@@ -834,6 +1074,25 @@
       font-size: 3rem;
       line-height: 1;
       margin: 8px 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    .score-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .score-actions .btn-sm {
+      width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      padding: 7px 4px;
+      font-size: 0.78rem;
+      justify-content: center;
     }
 
     /* Juegos Presenciales Grid */
@@ -982,7 +1241,7 @@
     }
 
     /* =========================================================
-       CRONOGRAMA (DESKTOP INTACTO + RESPONSIVE PRO MÓVIL/IPAD)
+       CRONOGRAMA
        ========================================================= */
     .tl-filter-bar {
       display: none;
@@ -1038,6 +1297,29 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink-soft);
+    }
+
+    .bungalow-food-callout {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 8px 0 4px;
+    }
+
+    .bungalow-food-callout .food-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--fire);
+      margin-bottom: 3px;
+    }
+
+    .bungalow-food-callout p {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.42;
     }
 
     .ul-check {
@@ -1103,7 +1385,7 @@
       background: #D1FAE5;
     }
 
-    /* Scrollable Feeds — Altura fija para que 40-50 invitados no empujen ni rompan la página */
+    /* Scrollable Feeds */
     .wall-feed {
       margin-top: 12px;
       display: flex;
@@ -1124,6 +1406,28 @@
       word-break: break-word;
     }
 
+    /* Footer Instagram Pill */
+    .ig-badge-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      vertical-align: middle;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .ig-badge-link:hover {
+      background: var(--sun);
+      transform: translateY(-1px);
+    }
+
     /* Pop-up Modal System */
     .modal-overlay {
       display: none;
@@ -1134,7 +1438,7 @@
       backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-overlay.open {
@@ -1148,17 +1452,17 @@
       border-radius: 24px;
       max-width: 580px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px;
       position: relative;
       animation: popIn 0.22s ease;
     }
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       background: var(--pink);
       color: #FFFFFF;
       border: 2.5px solid var(--ink);
@@ -1171,6 +1475,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 5;
+    }
+
+    #pass-modal-img {
+      max-height: 52vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0px var(--ink);
+      margin: 0 auto 14px;
+      display: block;
     }
 
     .quick-nav-grid {
@@ -1259,7 +1576,7 @@
       transform: translateX(0);
     }
 
-    /* Floating DtMF Tribute Audio Widget */
+    /* Floating Circular DtMF Background Player */
     .dtmf-float-wrap {
       position: fixed;
       right: 18px;
@@ -1359,7 +1676,7 @@
     }
 
     /* =========================================================
-       IPAD Y TABLETS (768px – 1024px)
+       IPAD Y TABLETS (768px – 1080px)
        ========================================================= */
     @media (max-width: 1080px) {
       .nav-links {
@@ -1379,7 +1696,6 @@
         bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       }
 
-      /* Filtros rápidos del Cronograma visibles en iPad y Celular */
       .tl-filter-bar {
         display: flex;
         flex-wrap: wrap;
@@ -1422,7 +1738,10 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      /* Cronograma en 2 columnas limpias para aprovechar el ancho de iPad */
+      .score-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .tl-list {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -1467,7 +1786,7 @@
       }
 
       body {
-        padding-bottom: 92px;
+        padding-bottom: 104px;
       }
 
       .container {
@@ -1478,13 +1797,11 @@
         padding: 32px 0;
       }
 
-      /* Evita auto-zoom de Safari en iPhone al tocar inputs */
       input[type="text"], select, textarea {
         font-size: 16px;
         padding: 10px 12px;
       }
 
-      /* Navbar móvil compacto y sin empujar bordes */
       .navbar {
         padding: 8px 0;
       }
@@ -1494,7 +1811,7 @@
       }
 
       .brand {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         padding: 5px 8px;
         gap: 4px;
       }
@@ -1505,10 +1822,9 @@
 
       .nav-actions .btn-sm {
         padding: 6px 8px;
-        font-size: 0.72rem;
+        font-size: 0.71rem;
       }
 
-      /* Hero adaptado a móvil */
       .hero {
         padding: 20px 0 28px;
       }
@@ -1571,9 +1887,8 @@
         line-height: 1.2;
       }
 
-      /* Tarjetas y grillas */
       .neo-card {
-        padding: 17px 15px;
+        padding: 17px 14px;
         border-radius: 18px;
       }
 
@@ -1581,7 +1896,7 @@
         font-size: 1.42rem;
       }
 
-      /* Avatar grid y Credencial VIP en celular */
+      /* Avatar grid y Tarjeta VIP en celular */
       .avatar-grid {
         grid-template-columns: repeat(4, 1fr);
         gap: 6px;
@@ -1603,16 +1918,16 @@
 
       .vip-pass {
         padding: 14px;
-        border-radius: 22px;
+        border-radius: 24px;
+        box-shadow: 7px 7px 0px var(--ink);
       }
 
-      .pass-header {
-        font-size: 0.88rem;
-        padding: 5px 10px;
+      .pass-invite-ribbon .ribbon-main {
+        font-size: 1.18rem;
       }
 
       .pass-name {
-        font-size: 1.45rem;
+        font-size: 1.52rem;
       }
 
       .pass-footer {
@@ -1649,18 +1964,59 @@
         font-size: 1.35rem;
       }
 
+      /* MEDALLERO CENTRADO Y SIN DESBORDAR A LA DERECHA EN CELULAR */
+      #panel-scores {
+        padding: 16px 10px;
+      }
+
       .score-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        justify-items: stretch;
+      }
+
+      .score-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 11px 6px;
+        border-radius: 15px;
+      }
+
+      .score-title {
+        font-size: 0.8rem;
+        min-height: 2.5em;
       }
 
       .score-num {
-        font-size: 2.35rem;
+        font-size: 2.2rem;
+        margin: 5px 0;
       }
 
-      /* =======================================================
-         CRONOGRAMA EN CELULAR: LÍNEA DE TIEMPO COMPACTA Y VISUAL
-         ======================================================= */
+      .score-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .score-actions .btn-sm {
+        width: 100%;
+        min-width: 0;
+        min-height: 36px;
+        padding: 6px 1px;
+        font-size: 0.71rem;
+        border-radius: 8px;
+        box-shadow: 2px 2px 0px var(--ink);
+      }
+
+      /* Cronograma móvil */
       .tl-filter-bar {
         gap: 6px;
       }
@@ -1743,7 +2099,6 @@
         border: 2px solid var(--ink);
       }
 
-      /* Movilidad, Mapas, Muros y Yape */
       .carpool-top-inputs {
         grid-template-columns: 1fr !important;
       }
@@ -1757,7 +2112,7 @@
       }
 
       .modal-box {
-        padding: 20px 15px;
+        padding: 18px 14px;
         border-radius: 20px;
       }
 
@@ -1767,21 +2122,25 @@
       }
 
       .dtmf-circle-btn {
-        width: 50px;
-        height: 50px;
+        width: 48px;
+        height: 48px;
       }
     }
 
-    @media (max-width: 390px) {
+    @media (max-width: 420px) {
       .brand-full {
         display: none;
       }
       .brand-short {
         display: inline;
       }
+      .nav-actions .btn-sm {
+        padding: 5px 7px;
+        font-size: 0.69rem;
+      }
     }
 
-    @media (min-width: 391px) {
+    @media (min-width: 421px) {
       .brand-full {
         display: inline;
       }
@@ -1801,7 +2160,7 @@
     </div>
   </div>
 
-  <!-- NAVBAR EN UNA SOLA LÍNEA LIMPIA -->
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#inicio" class="brand">
@@ -1809,7 +2168,7 @@
         <span class="brand-short">🏆 OSKAR 27</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#credencial">Credencial VIP</a>
+        <a href="#credencial">Invitación VIP</a>
         <a href="#juegos">Juegos & Shots</a>
         <a href="#programa">Cronograma</a>
         <a href="#cuotas">Bungalow y Cuota</a>
@@ -1854,7 +2213,7 @@
         </div>
 
         <div class="hero-cta">
-          <a href="#credencial" class="btn btn-white">🪪 Crear mi Credencial VIP</a>
+          <a href="#credencial" class="btn btn-white">🎟️ Crear mi Tarjeta de Invitación</a>
           <a href="#juegos" class="btn btn-pool">🎮 Consola de Juegos</a>
           <button type="button" class="btn btn-sun" onclick="openModal('rules-modal')">📜 Reglas de la Juerga</button>
           <a href="#confirmar" class="btn btn-fire">Confirmar Asistencia 🔥</a>
@@ -1864,24 +2223,55 @@
   </section>
 
   <!-- =========================================================
-       SECCIÓN 1: GENERADOR DE CREDENCIAL VIP ANIMADA
+       SECCIÓN 1: GENERADOR DE TARJETA DE INVITACIÓN VIP (PERSONAJES O TU FOTO)
        ========================================================= -->
   <section id="credencial">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag" style="background: var(--sun);">Paso 1 • Tu Pase Backstage</span>
-        <h2>Generador de Credencial Olímpica</h2>
-        <p>Elige tu personaje animado, arma tu credencial VIP con tu propia frase y descárgala para mandarla al grupo de WhatsApp.</p>
+        <span class="sec-tag" style="background: var(--sun);">Paso 1 • Tu Pase Oficial Para Redes</span>
+        <h2>Generador de Tarjeta de Invitación VIP</h2>
+        <p>Personaliza tu tarjeta oficial de invitación con tu nombre y tu foto (o personaje), descárgala y compártela en tus historias de Instagram o WhatsApp.</p>
       </div>
 
       <div class="grid-2">
         <!-- CONTROLES -->
         <div class="neo-card">
-          <h3>🎨 Personaliza tu Atleta</h3>
+          <h3>🎨 Personaliza tu Invitación</h3>
 
           <div class="field">
-            <label>1. Elige tu Personaje Animado:</label>
+            <label>1. Elige Personaje o Sube Tu Propia Foto:</label>
             <div class="avatar-grid" id="avatar-selector"></div>
+
+            <input type="file" id="pass-photo-input" accept="image/*" style="display: none;" onchange="handlePassPhotoUpload(event)" />
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-pool btn-sm" style="flex: 1; white-space: normal;" onclick="triggerPassPhotoSelect()">
+                📸 Subir / Cambiar Mi Foto Propia
+              </button>
+            </div>
+
+            <!-- CONTROLES DE RECORTE Y ZOOM PARA FOTO PROPIA -->
+            <div class="photo-crop-panel" id="custom-photo-controls" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <span style="font-size: 0.82rem; font-weight: 800;">✂️ Ajustar Recorte de tu Foto (o arrastra la imagen):</span>
+                <button type="button" class="btn btn-white btn-sm" style="padding: 4px 8px; font-size: 0.72rem;" onclick="resetPhotoCrop()">Centrar</button>
+              </div>
+              <div class="crop-sliders-grid">
+                <div class="crop-slider-row">
+                  <span>🔍 Zoom:</span>
+                  <input type="range" id="crop-zoom" min="100" max="260" value="100" oninput="updatePhotoCropFromSliders()" />
+                  <span id="crop-zoom-val" style="min-width: 38px; text-align: right;">1.0x</span>
+                </div>
+                <div class="crop-slider-row">
+                  <span>↔️ Horizontal:</span>
+                  <input type="range" id="crop-offset-x" min="-100" max="100" value="0" oninput="updatePhotoCropFromSliders()" />
+                </div>
+                <div class="crop-slider-row">
+                  <span>↕️ Vertical:</span>
+                  <input type="range" id="crop-offset-y" min="-100" max="100" value="0" oninput="updatePhotoCropFromSliders()" />
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="field">
@@ -1900,7 +2290,7 @@
           </div>
 
           <div class="field">
-            <label for="pass-input-role">4. Tu Categoría en Solimar:</label>
+            <label for="pass-input-role">4. Tu Modalidad en Solimar:</label>
             <select id="pass-input-role" onchange="updatePass()">
               <option value="🛏️ TEAM BUNGALOW VIP (VIE–DOM)">🛏️ Team Bungalow VIP (Vie–Dom)</option>
               <option value="⛺ SUPERVIVIENTE DEL CÉSPED (GRATIS)">⛺ Superviviente del Césped (Carpa Gratis)</option>
@@ -1927,34 +2317,49 @@
           </div>
         </div>
 
-        <!-- VISTA PREVIA DEL PASE -->
+        <!-- VISTA PREVIA DE LA TARJETA DE INVITACIÓN VIP -->
         <div class="pass-stage">
           <div class="vip-pass" id="vip-pass-card">
             <div class="lanyard-hole"></div>
-            <div class="pass-header">
-              <span>🏆 ALCOHOLIMPIADAS OSKAR</span>
-              <span>ED. 27</span>
+
+            <div class="pass-invite-ribbon">
+              <div class="ribbon-top">✦ TARJETA DE INVITACIÓN VIP ✦</div>
+              <div class="ribbon-main">🏆 ALCOHOLIMPIADAS OSKAR 🔥</div>
             </div>
 
-            <div class="pass-avatar-box">
-              <div id="pass-avatar-render" class="anim-bounce"></div>
+            <div class="pass-party-vibe">☀️ FESTIVAL DE VERANO • PISCINA, CILINDRO & JUERGA</div>
+
+            <div class="pass-avatar-stage">
+              <div class="pass-vip-seal">VIP '27</div>
+              <div class="pass-avatar-box">
+                <div id="pass-avatar-render" class="anim-bounce"></div>
+              </div>
               <div class="pass-squad-pill" id="pass-squad-badge">🔴 EQUIPO ROJO</div>
             </div>
 
             <div class="pass-body">
-              <div class="pass-name" id="pass-display-name">ATLETA INVITADO</div>
+              <div class="pass-for-label">✦ INVITACIÓN OFICIAL PARA ✦</div>
+              <div class="pass-name" id="pass-display-name">INVITADO ESPECIAL</div>
               <div class="pass-role" id="pass-display-role">🛏️ TEAM BUNGALOW VIP (VIE–DOM)</div>
-              <div class="pass-motto" id="pass-display-motto">«Vine por el pollo al cilindro y me quedé por la gloria»</div>
+
+              <div class="pass-motto-box">
+                <div class="pass-motto" id="pass-display-motto">«Vine por el pollo al cilindro y me quedé por la gloria»</div>
+              </div>
 
               <div class="pass-footer">
                 <span>📍 CLUB SOLIMAR KM 27</span>
                 <span>16 • ENE • 2027</span>
               </div>
+
+              <div class="pass-barcode-strip">
+                <div class="pass-barcode-bars"></div>
+                <div class="pass-serial-txt">PASS #OSK-027</div>
+              </div>
             </div>
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; width: 100%;">
-            <button type="button" class="btn btn-mint" onclick="downloadPassPNG()">📸 Descargar Credencial (PNG)</button>
+            <button type="button" class="btn btn-mint" onclick="downloadPassPNG()">📸 Descargar Invitación (PNG)</button>
             <button type="button" class="btn btn-white" onclick="randomPass()">🎲 Aleatorio</button>
           </div>
         </div>
@@ -1973,7 +2378,6 @@
         <p>Saca el cel en el bungalow, en el césped o en la fogata. Cada juego tiene sus indicaciones listas para arrancar.</p>
       </div>
 
-      <!-- PESTAÑAS EN SU LUGAR ORIGINAL ARRIBA DE LA CONSOLA -->
       <div class="game-tabs">
         <button type="button" class="tab-btn active" onclick="switchGame('king', this)">🃏 Copa del Rey (52 Cartas)</button>
         <button type="button" class="tab-btn" onclick="switchGame('chaos', this)">⚡ Caos en Círculo (Picolo)</button>
@@ -2016,7 +2420,7 @@
         </div>
       </div>
 
-      <!-- JUEGO 2: CAOS EN CÍRCULO (MODO PICOLO / TOZ) -->
+      <!-- JUEGO 2: CAOS EN CÍRCULO -->
       <div class="game-panel neo-card" id="panel-chaos">
         <details class="game-guide">
           <summary>📜 Ver Indicaciones de «Caos en Círculo»</summary>
@@ -2096,17 +2500,18 @@
         <div style="text-align: center; margin-bottom: 16px;">
           <h3>🏅 Medallero Oficial — Comité Olímpico</h3>
           <p style="font-size: 0.9rem; color: var(--ink-soft); font-weight: 600;">
-            Suma puntos por cada prueba ganada en las Alcoholimpiadas. El líder lleva corona automática.
+            Suma puntos por cada prueba ganada en las Alcoholimpiadas. Todos ven los cambios en tiempo real desde su celular.
           </p>
+          <div class="sync-pill" id="scores-sync-status">🟡 Conectando medallero en vivo...</div>
         </div>
         <div class="score-grid" id="scoreboard-container"></div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px;">
-          <button type="button" class="btn btn-fire" onclick="finishGames()">🏁 Finalizar Juegos y Proclamar Campeón 🏆</button>
+          <button type="button" class="btn btn-fire" style="white-space: normal;" onclick="finishGames()">🏁 Finalizar Juegos y Proclamar Campeón 🏆</button>
           <button type="button" class="btn btn-white btn-sm" onclick="resetScores()">Reiniciar Puntajes 🔄</button>
         </div>
       </div>
 
-      <!-- JUEGO 5: JUEGOS PRESENCIALES (ADAPTADOS A SOLIMAR) -->
+      <!-- JUEGO 5: JUEGOS PRESENCIALES -->
       <div class="game-panel neo-card" id="panel-venue">
         <div style="text-align: center; margin-bottom: 16px;">
           <h3>🏟️ Pruebas Presenciales por Zonas (Club Solimar)</h3>
@@ -2212,7 +2617,6 @@
         </div>
       </div>
 
-      <!-- BANNER COMPACTO QUE ABRE EL POP-UP DE REGLAS -->
       <div style="max-width: 820px; margin: 0 auto 22px; background: var(--sun); border: var(--border); box-shadow: var(--shadow-sm); border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
         <div style="font-weight: 800; font-size: 0.92rem; flex: 1; min-width: 200px;">
           📜 <strong>Antes de arrancar:</strong> Échale un ojo rápido a las Reglas de Oro de la Juerga (buena vibra, cero peleas y seguridad).
@@ -2220,7 +2624,6 @@
         <button type="button" class="btn btn-white btn-sm" onclick="openModal('rules-modal')">Ver Reglas de Oro 👀</button>
       </div>
 
-      <!-- FILTRO POR DÍA PARA CELULAR Y IPAD (OCULTO EN COMPUTADORA) -->
       <div class="tl-filter-bar" role="tablist" aria-label="Filtrar cronograma por día">
         <button type="button" class="tl-filter-btn active" onclick="filterTimeline('all', this)">📋 Todo el Finde</button>
         <button type="button" class="tl-filter-btn" onclick="filterTimeline('vie', this)">🛏️ Vie 15</button>
@@ -2277,7 +2680,7 @@
       <div class="sec-head">
         <span class="sec-tag" style="background: var(--sun);">Cero Excusas</span>
         <h2>Cuota, Estadía y Movilidad</h2>
-        <p>Ya puse la casa y pagué el bungalow principal (casi S/ 1,000). Elige cómo te quedas y cómo vienes.</p>
+        <p>Ya puse la casa y pagué completo el bungalow principal (casi S/ 1,000), así que <strong>dormir es GRATIS</strong> en todas las modalidades. Elige cómo te quedas:</p>
       </div>
 
       <div class="grid-3" style="margin-bottom: 38px;">
@@ -2295,16 +2698,21 @@
         </div>
 
         <div class="neo-card" style="background: #FEF9C3;">
-          <span class="sticker" style="background: var(--fire); color: #fff;">Máx. 7 Cupos</span>
+          <span class="sticker" style="background: var(--mint); color: var(--ink);">🛏️ Dormir es Gratis</span>
           <h3>Team Bungalow (Vie–Dom)</h3>
-          <div class="price-big">+S/ 50 <small>extras (Total S/ 110)</small></div>
+          <div class="price-big" style="color: #059669;">S/ 0 <small>alojamiento (ya lo pagué yo)</small></div>
+
+          <div class="bungalow-food-callout">
+            <div class="food-title">🍲 Fondo de Comida Bungalow: S/ 50</div>
+            <p><strong>No es pago por el bungalow:</strong> son solo S/ 50 para coordinar las compras de comida dentro del bungalow los 3 días (Vie–Dom). Si adentro vemos que falta plata, ya coordinamos poner S/ 10 o S/ 20 más entre nosotros.</p>
+          </div>
+
           <ul class="ul-check">
-            <li>Cama asegurada frente a la piscina (3 días: Vie 15, Sáb 16, Dom 17)</li>
-            <li>Equipado con TV, refrigerador y cocina completa</li>
-            <li>Cubre comida e insumos para cocinar los 3 días</li>
+            <li>Cama frente a la piscina, TV, refri y cocina equipada <strong>(S/ 0 alquiler)</strong></li>
             <li><strong>¡Piscina del Club GRATIS!</strong> (te ahorras los S/ 10)</li>
+            <li><em>(Aparte de tu Cuota General de S/ 60 del tono del sábado)</em></li>
           </ul>
-          <a href="#confirmar" class="btn btn-fire" style="width: 100%;">Separar Bungalow 🛏️</a>
+          <a href="#confirmar" class="btn btn-fire" style="width: 100%;">Separar Cupo Bungalow 🛏️</a>
         </div>
 
         <div class="neo-card">
@@ -2321,7 +2729,7 @@
         </div>
       </div>
 
-      <!-- MOVILIDAD: COMPARTE TU CARRITO VS LA MINIVAN (APARTE) -->
+      <!-- MOVILIDAD -->
       <div id="movilidad" class="sec-head">
         <span class="sec-tag" style="background: var(--pool);">Cómo Llegamos</span>
         <h2>Movilidad: Carpool o Minivan</h2>
@@ -2329,7 +2737,6 @@
       </div>
 
       <div class="grid-2" style="margin-bottom: 42px;">
-        <!-- COLUMNA A: COMPARTE TU CARRITO -->
         <div class="neo-card">
           <h3>🚗 Comparte tu Carrito (Carpool)</h3>
           <p style="font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 12px;">
@@ -2358,7 +2765,6 @@
           </div>
         </div>
 
-        <!-- COLUMNA B: LA MINIVAN (APARTE) -->
         <div class="neo-card" style="background: #FFF9EC;">
           <h3>🚐 La Minivan (Servicio Aparte)</h3>
           <p style="font-size: 0.89rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 12px;">
@@ -2389,7 +2795,7 @@
         <div class="neo-card" style="border-left: 10px solid var(--fire);">
           <h3>🏆 ALCOHOLIMPIADAS OSKAR 🔥</h3>
           <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Grupo general para todos. Aquí se pasan los avisos oficiales, la encuesta de minivan y <strong>es obligatorio mandar la captura de tu Yape + la foto PNG de tu Credencial VIP</strong> para quedar confirmado.
+            Grupo general para todos. Aquí se pasan los avisos oficiales, la encuesta de minivan y <strong>es obligatorio mandar la captura de tu Yape + la imagen PNG de tu Tarjeta de Invitación VIP</strong> para quedar confirmado.
           </p>
         </div>
 
@@ -2404,12 +2810,12 @@
         <div class="neo-card" style="border-left: 10px solid var(--pool);">
           <h3>🛏️ TEAM BUNGALOW (VIE–DOM) ☀️</h3>
           <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Exclusivo para los que se quedan los 3 días en el bungalow frente a la piscina. Aquí coordinamos el menú de cocina y compras.
+            Exclusivo para los que se quedan los 3 días en el bungalow frente a la piscina (<strong>dormir es gratis</strong> + S/ 50 de fondo para la comida del bungalow). Aquí coordinamos el menú y compras.
           </p>
         </div>
 
         <div class="neo-card" style="border-left: 10px solid var(--mint);">
-          <h3>⛺ SUPERVIVIVIENTES DEL CÉSPED 🍻</h3>
+          <h3>⛺ SUPERVIVIENTES DEL CÉSPED 🍻</h3>
           <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
             Para quienes se quedan a dormir <strong>gratis (S/ 0)</strong> armando su carpa en el campo de césped gigante o llevando colchón inflable en casa. Aquí coordinan carpas y frazadas.
           </p>
@@ -2474,9 +2880,9 @@
           <span class="sticker" style="margin-top: 10px; margin-bottom: 0;">Tocar para elegir</span>
         </div>
 
-        <div class="neo-card gift-item" onclick="pickGift(this, 'Parlante Bluetooth / Audífonos')">
-          <h3>🔊 Parlante o Audífonos</h3>
-          <p style="font-size: 0.89rem; font-weight: 600; color: var(--ink-soft);">Un parlante portátil resistente al agua para las próximas reuniones o audífonos inalámbricos.</p>
+        <div class="neo-card gift-item" onclick="pickGift(this, 'Tabla de Sal del Himalaya para Parrilla')">
+          <h3>🧂 Tabla de Sal del Himalaya</h3>
+          <p style="font-size: 0.89rem; font-weight: 600; color: var(--ink-soft);">Bloque / tabla de sal rosada del Himalaya para sellar carnes y darles toque pro en la parrilla.</p>
           <span class="sticker" style="margin-top: 10px; margin-bottom: 0;">Tocar para elegir</span>
         </div>
 
@@ -2486,9 +2892,9 @@
           <span class="sticker" style="margin-top: 10px; margin-bottom: 0;">Tocar para elegir</span>
         </div>
 
-        <div class="neo-card gift-item" onclick="pickGift(this, 'Upgrade Verano & Piscina')">
-          <h3>😎 Lentes / Camisa Veraniega</h3>
-          <p style="font-size: 0.89rem; font-weight: 600; color: var(--ink-soft);">Lentes de sol, camisa hawaiana/veraniega, gorra o flotador gigante para la piscina.</p>
+        <div class="neo-card gift-item" onclick="pickGift(this, 'Parlante Bluetooth / Audífonos')">
+          <h3>🔊 Parlante o Audífonos</h3>
+          <p style="font-size: 0.89rem; font-weight: 600; color: var(--ink-soft);">Un parlante portátil resistente al agua para las próximas reuniones o audífonos inalámbricos.</p>
           <span class="sticker" style="margin-top: 10px; margin-bottom: 0;">Tocar para elegir</span>
         </div>
 
@@ -2520,10 +2926,10 @@
             loading="lazy">
           </iframe>
           <div class="field" style="margin-bottom: 8px;">
-            <input type="text" id="song-user" placeholder="Tu nombre (obligatorio)..." />
+            <input type="text" id="song-user" placeholder="Tu nombre (obligatorio)..." required />
           </div>
           <div class="inline-input-row">
-            <input type="text" id="song-in" placeholder="Canción o artista para karaoke..." />
+            <input type="text" id="song-in" placeholder="Canción o artista que te gustaría poner..." required />
             <button type="button" class="btn btn-sun btn-sm" onclick="addSong()">+ Poner</button>
           </div>
           <div class="wall-feed" id="songs-feed"></div>
@@ -2540,10 +2946,10 @@
             Propón juegos, retos o deja tu saludo con tu nombre para que todos lo lean en el foro:
           </p>
           <div class="field" style="margin-bottom: 8px;">
-            <input type="text" id="idea-user" placeholder="Tu nombre (obligatorio)..." />
+            <input type="text" id="idea-user" placeholder="Tu nombre (obligatorio)..." required />
           </div>
           <div class="inline-input-row">
-            <input type="text" id="idea-msg" placeholder="Ej. Carrera de carretillas con vaso lleno..." />
+            <input type="text" id="idea-msg" placeholder="Ej. Carrera de carretillas con vaso lleno..." required />
             <button type="button" class="btn btn-pool btn-sm" onclick="addIdea()">Enviar</button>
           </div>
           <div class="wall-feed" id="ideas-feed"></div>
@@ -2566,10 +2972,9 @@
       <div class="sec-head">
         <span class="sec-tag" style="background: var(--fire); color: #fff;">Cierre: Lunes 11 de Enero</span>
         <h2>¿Vas o Arrugas? Confirma Aquí</h2>
-        <p>Recuerda: para quedar confirmado en lista debes yapear y enviar al grupo <strong>ALCOHOLIMPIADAS OSKAR</strong> la captura de tu Yape + la foto PNG de tu Credencial VIP.</p>
+        <p>Recuerda: para quedar confirmado en lista debes yapear y enviar al grupo <strong>ALCOHOLIMPIADAS OSKAR</strong> la captura de tu Yape + la imagen PNG de tu Tarjeta de Invitación VIP.</p>
       </div>
 
-      <!-- PREGUNTA INTERACTIVA CON BOTÓN "NO" QUE SE ESCAPA Y SE ACHICA -->
       <div class="rsvp-choice-box" id="choice-box">
         <h3 style="font-size: 1.85rem;">🤔 Momento de la Verdad: ¿Vienes a los 27 de Oskar (Sáb 16 Ene)?</h3>
         <p style="font-weight: 700; font-size: 0.93rem;">Elige con sabiduría... el sistema detecta excusas baratas 👀</p>
@@ -2646,9 +3051,9 @@
           <div style="margin-top: 16px; background: rgba(0, 0, 0, 0.28); padding: 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 600;">
             <strong>⚠️ Pasos Obligatorios para Confirmar Lista:</strong>
             <ol style="margin-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 5px;">
-              <li>Yapea <strong>S/ 60</strong> (Cuota General) o <strong>S/ 110</strong> (General + Bungalow).</li>
+              <li>Yapea <strong>S/ 60</strong> (Cuota General del tono) + <strong>S/ 50</strong> si vas al Team Bungalow (solo fondo de comida para los 3 días; <strong>dormir es gratis</strong>).</li>
               <li>Toma <strong>screenshot (captura)</strong> a tu comprobante de Yape.</li>
-              <li><strong>Manda al grupo «ALCOHOLIMPIADAS OSKAR»</strong> la captura de tu Yape + la <strong>foto PNG de tu Credencial VIP</strong> antes del lunes 11 de enero.</li>
+              <li><strong>Manda al grupo «ALCOHOLIMPIADAS OSKAR»</strong> la captura de tu Yape + la <strong>imagen PNG de tu Tarjeta de Invitación VIP</strong> antes del lunes 11 de enero.</li>
             </ol>
           </div>
         </div>
@@ -2668,7 +3073,7 @@
             <label for="rsvp-stay">Modalidad de Estadía:</label>
             <select id="rsvp-stay">
               <option value="Cuota General (S/ 60) - Solo Sábado / Sin dormir">Solo Sábado / Sin dormir (Cuota S/ 60)</option>
-              <option value="Team Bungalow VIP (S/ 60 + S/ 50 = S/ 110) - Vie a Dom">Team Bungalow Vie–Dom (S/ 110 total • Piscina incluida)</option>
+              <option value="Team Bungalow Vie–Dom (Dormir GRATIS + S/ 50 fondo comida 3 días + S/ 60 cuota tono)">Team Bungalow Vie–Dom (Dormir GRATIS + S/ 50 fondo comida 3 días + piscina)</option>
               <option value="Supervivientes del Césped / Carpa (S/ 60) - Alojamiento Gratis">Carpa en Césped / Colchón en Casa (S/ 60 • Alojamiento gratis)</option>
             </select>
           </div>
@@ -2700,18 +3105,25 @@
 
   <!-- FOOTER -->
   <footer style="text-align: center; padding: 26px 16px; font-weight: 700; font-size: 0.88rem;">
-    <p>ALCOHOLIMPIADAS OSKAR 🏆🔥 • Cumpleaños 27 • Sábado 16 de Enero 2027</p>
-    <p style="margin-top: 4px;">
-      Organizado por <strong>Oskar Alejandro Concha Villanueva</strong>
-      (<a href="https://instagram.com/oskar.concha" target="_blank" rel="noopener" style="text-decoration: underline;">@oskar.concha</a>) • Club Solimar Km 27
+    <p>ALCOHOLIMPIADAS OSKAR 🏆🔥 • Cumpleaños 27 • Sábado 16 de Enero 2027 • Club Solimar Km 27</p>
+    <p style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;">
+      <span>Organizado y web desarrollada por <strong>Oskar Alejandro Concha Villanueva</strong></span>
+      <a href="https://instagram.com/oskar.concha" target="_blank" rel="noopener" class="ig-badge-link" aria-label="Perfil de @oskar.concha">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>@oskar.concha</span>
+      </a>
     </p>
   </footer>
 
   <!-- =========================================================
-       MODALES POP-UP (MENÚ RÁPIDO, REGLAS, CREDENCIAL PNG, FORO, CAMPEÓN)
+       MODALES POP-UP
        ========================================================= -->
 
-  <!-- POP-UP 0: MENÚ RÁPIDO PARA CELULAR E IPAD -->
+  <!-- POP-UP 0: MENÚ RÁPIDO -->
   <div class="modal-overlay" id="nav-modal" onclick="closeModalOnBg(event, 'nav-modal')">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeModal('nav-modal')">✕</button>
@@ -2719,7 +3131,7 @@
       <h3 style="font-size: 1.9rem; margin-bottom: 4px;">🧭 Ir a una Sección</h3>
       <p style="font-size: 0.85rem; font-weight: 600; color: var(--ink-soft);">Salta directo a cualquier parte de las Alcoholimpiadas:</p>
       <div class="quick-nav-grid">
-        <a href="#credencial" onclick="closeModal('nav-modal')">🪪 Credencial VIP</a>
+        <a href="#credencial" onclick="closeModal('nav-modal')">🎟️ Invitación VIP</a>
         <a href="#juegos" onclick="closeModal('nav-modal')">🎮 Juegos & Shots</a>
         <a href="#programa" onclick="closeModal('nav-modal')">🗓️ Cronograma</a>
         <a href="#cuotas" onclick="closeModal('nav-modal')">🛏️ Bungalow y Cuota</a>
@@ -2734,7 +3146,7 @@
     </div>
   </div>
 
-  <!-- POP-UP 1: REGLAS DE ORO DE LA JUERGA (SENCILLO, AMIGABLE Y CLARO) -->
+  <!-- POP-UP 1: REGLAS DE ORO DE LA JUERGA -->
   <div class="modal-overlay" id="rules-modal" onclick="closeModalOnBg(event, 'rules-modal')">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeModal('rules-modal')">✕</button>
@@ -2763,21 +3175,21 @@
     </div>
   </div>
 
-  <!-- POP-UP 2: DESCARGA CREDENCIAL VIP PNG -->
+  <!-- POP-UP 2: DESCARGA TARJETA DE INVITACIÓN VIP PNG -->
   <div class="modal-overlay" id="pass-modal" onclick="closeModalOnBg(event, 'pass-modal')">
     <div class="modal-box" style="text-align: center;">
       <button type="button" class="modal-close" onclick="closeModal('pass-modal')">✕</button>
-      <span class="sticker" style="background: var(--mint);">¡Credencial Lista!</span>
-      <h3 style="font-size: 1.9rem; margin-bottom: 6px;">🪪 Tu Pase VIP en Alta Calidad</h3>
-      <p style="font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 12px;">
-        Descarga tu credencial y mándala junto con tu captura de Yape al grupo <strong>ALCOHOLIMPIADAS OSKAR</strong>:
+      <span class="sticker" style="background: var(--mint);">¡Tarjeta de Invitación Lista!</span>
+      <h3 style="font-size: 1.75rem; margin-bottom: 6px;">🎟️ Tu Invitación VIP en Alta Calidad</h3>
+      <p style="font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 10px;">
+        Guarda tu tarjeta de invitación para subirla a tus historias y mándala junto con tu captura de Yape al grupo <strong>ALCOHOLIMPIADAS OSKAR</strong>:
       </p>
-      <img id="pass-modal-img" alt="Credencial VIP descargable" style="max-width: 250px; width: 100%; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0px var(--ink); margin: 0 auto 14px; display: block;" />
-      <a id="pass-modal-dl" href="#" download="Credencial-Oskar27.png" class="btn btn-fire" style="width: 100%;">⬇️ Guardar Imagen PNG</a>
+      <img id="pass-modal-img" alt="Tarjeta de Invitación VIP descargable" />
+      <a id="pass-modal-dl" href="#" download="Invitacion-VIP-Oskar27.png" class="btn btn-fire" style="width: 100%;">⬇️ Guardar Imagen PNG</a>
     </div>
   </div>
 
-  <!-- POP-UP 3: FORO COMPLETO (PLAYLIST, MURO DE RETOS O CARPOOL) -->
+  <!-- POP-UP 3: FORO COMPLETO -->
   <div class="modal-overlay" id="forum-modal" onclick="closeModalOnBg(event, 'forum-modal')">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeModal('forum-modal')">✕</button>
@@ -2809,7 +3221,7 @@
 
   <!-- MOBILE & IPAD BOTTOM DOCK -->
   <nav class="mobile-dock" aria-label="Navegación rápida móvil">
-    <a href="#credencial">🪪 Pase VIP</a>
+    <a href="#credencial">🎟️ Invitación</a>
     <a href="#juegos">🎮 Juegos</a>
     <a href="#programa">🗓️ Plan</a>
     <a href="#confirmar" class="dock-hot">🔥 Ir</a>
@@ -2868,7 +3280,42 @@
 
   <div class="toast" id="toast">¡Listo!</div>
 
+  <!-- Firebase Realtime Database SDK (Gratuito) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    /* =========================================================
+       0. CONEXIÓN GRATUITA A LA NUBE (FIREBASE REALTIME DATABASE)
+       ========================================================= */
+    const FIREBASE_DB_URL = "https://alcoholimpiadas-oskar-default-rtdb.firebaseio.com/";
+
+    let cloudDb = null;
+    let activeForumModalType = null;
+
+    function normalizeFirebaseList(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      return Object.keys(val)
+        .sort((a, b) => Number(a) - Number(b))
+        .map(k => val[k])
+        .filter(Boolean);
+    }
+
+    function saveSharedData(nodeName, localKey, data) {
+      localStorage.setItem(localKey, JSON.stringify(data));
+      if (cloudDb) {
+        cloudDb.ref("oskar27/" + nodeName).set(data).catch(() => {});
+      }
+    }
+
+    function setScoresSyncStatus(text, bg) {
+      const el = document.getElementById("scores-sync-status");
+      if (!el) return;
+      el.textContent = text;
+      if (bg) el.style.background = bg;
+    }
+
     /* =========================================================
        1. COUNTDOWN TO JAN 16, 2027 (LIMA UTC-5) & MODALS
        ========================================================= */
@@ -2903,6 +3350,7 @@
     function closeModal(id) {
       const m = document.getElementById(id);
       if (m) m.classList.remove("open");
+      if (id === "forum-modal") activeForumModalType = null;
     }
 
     function closeModalOnBg(e, id) {
@@ -2912,6 +3360,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         document.querySelectorAll(".modal-overlay.open").forEach(m => m.classList.remove("open"));
+        activeForumModalType = null;
       }
     });
 
@@ -2950,14 +3399,14 @@
     }
 
     /* =========================================================
-       2. GENERADOR DE CREDENCIALES VIP CON PERSONAJES ANIMADOS
+       2. GENERADOR DE TARJETA DE INVITACIÓN VIP (LUXE FESTIVAL PASS)
        ========================================================= */
     const characters = [
       {
         id: "ogro",
         name: "Ogro del Pantano",
         anim: "anim-bounce",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 34 L4 22 L12 16 L24 28 Z" fill="#84CC16" stroke="#111827" stroke-width="4"/>
           <path d="M86 34 L96 22 L88 16 L76 28 Z" fill="#84CC16" stroke="#111827" stroke-width="4"/>
           <circle cx="50" cy="54" r="34" fill="#84CC16" stroke="#111827" stroke-width="4"/>
@@ -2968,26 +3417,10 @@
         </svg>`
       },
       {
-        id: "alien626",
-        name: "Experimento 626",
-        anim: "anim-wiggle",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="18" cy="42" rx="12" ry="24" transform="rotate(-25 18 42)" fill="#3B82F6" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="82" cy="42" rx="12" ry="24" transform="rotate(25 82 42)" fill="#3B82F6" stroke="#111827" stroke-width="4"/>
-          <circle cx="50" cy="56" r="32" fill="#3B82F6" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="38" cy="50" rx="8" ry="10" fill="#111827"/>
-          <ellipse cx="62" cy="50" rx="8" ry="10" fill="#111827"/>
-          <circle cx="36" cy="47" r="3" fill="#FFF"/>
-          <circle cx="60" cy="47" r="3" fill="#FFF"/>
-          <ellipse cx="50" cy="60" rx="7" ry="5" fill="#1D4ED8" stroke="#111827" stroke-width="3"/>
-          <path d="M35 72 Q50 82 65 72" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-        </svg>`
-      },
-      {
         id: "raton",
         name: "Jefe del Castillo",
         anim: "anim-bounce",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="24" cy="26" r="16" fill="#111827"/>
           <circle cx="76" cy="26" r="16" fill="#111827"/>
           <circle cx="50" cy="58" r="30" fill="#111827"/>
@@ -3002,7 +3435,7 @@
         id: "saiyajin",
         name: "Súper Guerrero",
         anim: "anim-pulse",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <polygon points="18,46 10,20 32,30 42,8 52,26 66,8 72,30 92,22 82,46" fill="#FFD60A" stroke="#111827" stroke-width="4"/>
           <circle cx="50" cy="60" r="26" fill="#FDBA74" stroke="#111827" stroke-width="4"/>
           <rect x="28" y="49" width="20" height="10" rx="3" fill="#06D6A0" stroke="#111827" stroke-width="3"/>
@@ -3014,7 +3447,7 @@
         id: "esponja",
         name: "Esponja del Mar",
         anim: "anim-wiggle",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <rect x="22" y="16" width="56" height="62" rx="10" fill="#FFD60A" stroke="#111827" stroke-width="4"/>
           <circle cx="40" cy="42" r="9" fill="#FFF" stroke="#111827" stroke-width="3"/>
           <circle cx="60" cy="42" r="9" fill="#FFF" stroke="#111827" stroke-width="3"/>
@@ -3030,7 +3463,7 @@
         id: "rayo95",
         name: "Rayo Veloz #95",
         anim: "anim-bounce",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <rect x="14" y="34" width="72" height="42" rx="18" fill="#EF4444" stroke="#111827" stroke-width="4"/>
           <rect x="24" y="42" width="52" height="16" rx="8" fill="#E0F2FE" stroke="#111827" stroke-width="3"/>
           <circle cx="40" cy="50" r="4" fill="#111827"/>
@@ -3042,7 +3475,7 @@
         id: "entrenador",
         name: "Maestro Liga",
         anim: "anim-pulse",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="56" r="28" fill="#FDBA74" stroke="#111827" stroke-width="4"/>
           <path d="M22 44 Q50 14 78 44 Z" fill="#EF4444" stroke="#111827" stroke-width="4"/>
           <rect x="20" y="40" width="60" height="8" rx="4" fill="#FFF" stroke="#111827" stroke-width="3"/>
@@ -3055,7 +3488,7 @@
         id: "pirata",
         name: "Capi Pirata",
         anim: "anim-wiggle",
-        svg: `<svg width="210" height="210" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="56" r="28" fill="#FDBA74" stroke="#111827" stroke-width="4"/>
           <ellipse cx="50" cy="34" rx="40" ry="9" fill="#FFD60A" stroke="#111827" stroke-width="4"/>
           <path d="M28 34 Q50 10 72 34 Z" fill="#FFD60A" stroke="#111827" stroke-width="4"/>
@@ -3064,16 +3497,81 @@
           <circle cx="60" cy="54" r="4" fill="#111827"/>
           <path d="M34 68 Q50 82 66 68 Z" fill="#FFF" stroke="#111827" stroke-width="3"/>
         </svg>`
+      },
+      {
+        id: "custom_photo",
+        name: "Tu Foto 📸",
+        anim: "anim-none",
+        isCustomPhoto: true,
+        svg: `<svg width="240" height="240" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="26" width="72" height="54" rx="12" fill="#00C2FF" stroke="#111827" stroke-width="4"/>
+          <path d="M32 26 L38 16 L62 16 L68 26 Z" fill="#FFD60A" stroke="#111827" stroke-width="4"/>
+          <circle cx="50" cy="53" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+          <circle cx="50" cy="53" r="8" fill="#FF5400" stroke="#111827" stroke-width="3"/>
+          <circle cx="74" cy="36" r="4" fill="#FFD60A"/>
+        </svg>`
       }
     ];
 
     let selectedChar = characters[0];
 
+    const customPhotoData = {
+      img: null,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      startOffsetX: 0,
+      startOffsetY: 0
+    };
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawCroppedPhoto(ctx, img, targetX, targetY, targetSize, zoom, offsetX, offsetY, cornerRadius) {
+      if (!ctx || !img) return;
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      if (!iw || !ih) return;
+
+      const baseScale = Math.max(targetSize / iw, targetSize / ih);
+      const scale = baseScale * zoom;
+      const drawW = iw * scale;
+      const drawH = ih * scale;
+
+      const maxShiftX = Math.max(0, (drawW - targetSize) / 2);
+      const maxShiftY = Math.max(0, (drawH - targetSize) / 2);
+
+      const dx = targetX + (targetSize - drawW) / 2 + (offsetX / 100) * maxShiftX;
+      const dy = targetY + (targetSize - drawH) / 2 + (offsetY / 100) * maxShiftY;
+
+      ctx.save();
+      if (cornerRadius) {
+        drawRoundRect(ctx, targetX, targetY, targetSize, targetSize, cornerRadius);
+      } else {
+        ctx.beginPath();
+        ctx.rect(targetX, targetY, targetSize, targetSize);
+      }
+      ctx.clip();
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+      ctx.restore();
+    }
+
     function initAvatars() {
       const grid = document.getElementById("avatar-selector");
       if (!grid) return;
       grid.innerHTML = characters.map((c, idx) => `
-        <div class="avatar-option ${idx === 0 ? "active" : ""}" onclick="selectAvatar('${c.id}', this)">
+        <div class="avatar-option ${idx === 0 ? "active" : ""}" data-char-id="${c.id}" onclick="selectAvatar('${c.id}', this)">
           ${c.svg}
           <span>${c.name}</span>
         </div>
@@ -3081,10 +3579,155 @@
       renderAvatarPreview();
     }
 
-    function selectAvatar(id, el) {
-      selectedChar = characters.find(c => c.id === id) || characters[0];
+    function triggerPassPhotoSelect() {
+      const inp = document.getElementById("pass-photo-input");
+      if (inp) inp.click();
+    }
+
+    function handlePassPhotoUpload(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          customPhotoData.img = img;
+          customPhotoData.zoom = 1;
+          customPhotoData.offsetX = 0;
+          customPhotoData.offsetY = 0;
+
+          const zSlider = document.getElementById("crop-zoom");
+          const xSlider = document.getElementById("crop-offset-x");
+          const ySlider = document.getElementById("crop-offset-y");
+          const zVal = document.getElementById("crop-zoom-val");
+          if (zSlider) zSlider.value = "100";
+          if (xSlider) xSlider.value = "0";
+          if (ySlider) ySlider.value = "0";
+          if (zVal) zVal.textContent = "1.0x";
+
+          const customOpt = document.querySelector('.avatar-option[data-char-id="custom_photo"]');
+          selectAvatar("custom_photo", customOpt, true);
+          showToast("📸 ¡Foto cargada! Ajusta el zoom o arrástrala si deseas");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePhotoCropFromSliders() {
+      const zSlider = document.getElementById("crop-zoom");
+      const xSlider = document.getElementById("crop-offset-x");
+      const ySlider = document.getElementById("crop-offset-y");
+      const zVal = document.getElementById("crop-zoom-val");
+
+      if (zSlider) {
+        customPhotoData.zoom = Math.max(1, Number(zSlider.value) / 100);
+        if (zVal) zVal.textContent = customPhotoData.zoom.toFixed(1) + "x";
+      }
+      if (xSlider) customPhotoData.offsetX = Number(xSlider.value) || 0;
+      if (ySlider) customPhotoData.offsetY = Number(ySlider.value) || 0;
+
+      renderCustomPhotoPreviewCanvas();
+    }
+
+    function resetPhotoCrop() {
+      customPhotoData.zoom = 1;
+      customPhotoData.offsetX = 0;
+      customPhotoData.offsetY = 0;
+      const zSlider = document.getElementById("crop-zoom");
+      const xSlider = document.getElementById("crop-offset-x");
+      const ySlider = document.getElementById("crop-offset-y");
+      const zVal = document.getElementById("crop-zoom-val");
+      if (zSlider) zSlider.value = "100";
+      if (xSlider) xSlider.value = "0";
+      if (ySlider) ySlider.value = "0";
+      if (zVal) zVal.textContent = "1.0x";
+      renderCustomPhotoPreviewCanvas();
+    }
+
+    function renderCustomPhotoPreviewCanvas() {
+      const canvas = document.getElementById("pass-photo-preview-canvas");
+      if (!canvas || !customPhotoData.img) return;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawCroppedPhoto(
+        ctx,
+        customPhotoData.img,
+        0,
+        0,
+        canvas.width,
+        customPhotoData.zoom,
+        customPhotoData.offsetX,
+        customPhotoData.offsetY,
+        0
+      );
+    }
+
+    function bindPhotoCanvasDrag(canvas) {
+      if (!canvas) return;
+
+      const onDown = function (e) {
+        if (!customPhotoData.img) return;
+        customPhotoData.dragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        customPhotoData.dragStartX = pt.clientX;
+        customPhotoData.dragStartY = pt.clientY;
+        customPhotoData.startOffsetX = customPhotoData.offsetX;
+        customPhotoData.startOffsetY = customPhotoData.offsetY;
+      };
+
+      const onMove = function (e) {
+        if (!customPhotoData.dragging) return;
+        if (e.cancelable) e.preventDefault();
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - customPhotoData.dragStartX;
+        const dy = pt.clientY - customPhotoData.dragStartY;
+
+        customPhotoData.offsetX = Math.max(-100, Math.min(100, Math.round(customPhotoData.startOffsetX + dx * 1.4)));
+        customPhotoData.offsetY = Math.max(-100, Math.min(100, Math.round(customPhotoData.startOffsetY + dy * 1.4)));
+
+        const xSlider = document.getElementById("crop-offset-x");
+        const ySlider = document.getElementById("crop-offset-y");
+        if (xSlider) xSlider.value = String(customPhotoData.offsetX);
+        if (ySlider) ySlider.value = String(customPhotoData.offsetY);
+
+        renderCustomPhotoPreviewCanvas();
+      };
+
+      const onUp = function () {
+        customPhotoData.dragging = false;
+      };
+
+      canvas.addEventListener("mousedown", onDown);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+
+      canvas.addEventListener("touchstart", onDown, { passive: true });
+      canvas.addEventListener("touchmove", onMove, { passive: false });
+      canvas.addEventListener("touchend", onUp);
+    }
+
+    function selectAvatar(id, el, skipPicker) {
+      const found = characters.find(c => c.id === id) || characters[0];
+      selectedChar = found;
+
       document.querySelectorAll(".avatar-option").forEach(item => item.classList.remove("active"));
       if (el) el.classList.add("active");
+
+      const cropPanel = document.getElementById("custom-photo-controls");
+      if (found.isCustomPhoto) {
+        if (!customPhotoData.img && !skipPicker) {
+          triggerPassPhotoSelect();
+        }
+        if (cropPanel) {
+          cropPanel.style.display = customPhotoData.img ? "block" : "none";
+        }
+      } else if (cropPanel) {
+        cropPanel.style.display = "none";
+      }
+
       renderAvatarPreview();
     }
 
@@ -3092,7 +3735,15 @@
       const box = document.getElementById("pass-avatar-render");
       if (!box) return;
       box.className = selectedChar.anim;
-      box.innerHTML = selectedChar.svg;
+
+      if (selectedChar.isCustomPhoto && customPhotoData.img) {
+        box.innerHTML = `<canvas id="pass-photo-preview-canvas" width="280" height="280" title="Arrastra para encuadrar tu foto"></canvas>`;
+        const canvas = document.getElementById("pass-photo-preview-canvas");
+        renderCustomPhotoPreviewCanvas();
+        bindPhotoCanvasDrag(canvas);
+      } else {
+        box.innerHTML = selectedChar.svg;
+      }
     }
 
     function toggleCustomMotto() {
@@ -3120,7 +3771,7 @@
       if (!nameInput || !nameDisplay) return;
 
       const rawName = nameInput.value.trim();
-      nameDisplay.textContent = (rawName || "ATLETA INVITADO").toUpperCase();
+      nameDisplay.textContent = (rawName || "INVITADO ESPECIAL").toUpperCase();
 
       const squadVal = document.getElementById("pass-input-squad").value.split("|");
       const squadShort = squadVal[0].split("•")[0].trim();
@@ -3133,9 +3784,10 @@
     }
 
     function randomPass() {
-      const cIdx = Math.floor(Math.random() * characters.length);
-      const opts = document.querySelectorAll(".avatar-option");
-      selectAvatar(characters[cIdx].id, opts[cIdx]);
+      const cartoonChars = characters.filter(c => !c.isCustomPhoto);
+      const chosen = cartoonChars[Math.floor(Math.random() * cartoonChars.length)];
+      const optEl = document.querySelector(`.avatar-option[data-char-id="${chosen.id}"]`);
+      selectAvatar(chosen.id, optEl, true);
 
       const sSel = document.getElementById("pass-input-squad");
       sSel.selectedIndex = Math.floor(Math.random() * sSel.options.length);
@@ -3148,7 +3800,7 @@
       toggleCustomMotto();
 
       updatePass();
-      showToast("🎲 ¡Credencial sorteada!");
+      showToast("🎲 ¡Invitación sorteada!");
     }
 
     function svgToBase64Uri(svgString) {
@@ -3156,10 +3808,172 @@
       return "data:image/svg+xml;base64," + encoded;
     }
 
+    function finishPassPNGExport(canvas, ctx, squadShort, displayName, displayRole, displayMotto, squadColor) {
+      const W = canvas.width; // 760
+
+      // Gold VIP '27 Stamp Badge at top-right of portrait
+      ctx.save();
+      ctx.translate(535, 252);
+      ctx.rotate((8 * Math.PI) / 180);
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, -44, -18, 92, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = "#FFD60A";
+      drawRoundRect(ctx, -48, -22, 92, 38, 19);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+      ctx.fillStyle = "#111827";
+      ctx.font = "900 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("VIP '27", -2, 3);
+      ctx.restore();
+
+      // Overlapping Squad Pill
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, 210, 502, 340, 48, 24);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 21px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(squadShort, W / 2, 534);
+
+      // Ticket Stub White Card Shadow + Body
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, 56, 576, 660, 536, 34);
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundRect(ctx, 46, 566, 660, 536, 34);
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+
+      // Left & Right Ticket Punch-out Notches
+      ctx.save();
+      ctx.fillStyle = squadColor;
+      ctx.beginPath();
+      ctx.arc(46, 956, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFD60A";
+      ctx.beginPath();
+      ctx.arc(706, 956, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+      ctx.restore();
+
+      // "✦ INVITACIÓN OFICIAL PARA ✦"
+      ctx.fillStyle = "#FF5400";
+      ctx.font = "900 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✦ INVITACIÓN OFICIAL PARA ✦", 376, 614);
+
+      // Guest Name
+      ctx.fillStyle = "#111827";
+      const nameFontSize = displayName.length > 16 ? 38 : 48;
+      ctx.font = `900 ${nameFontSize}px sans-serif`;
+      ctx.fillText(displayName, 376, 672);
+
+      // Modality Pill with hard shadow
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, 94, 704, 572, 54, 27);
+      ctx.fill();
+
+      ctx.fillStyle = "#00C2FF";
+      drawRoundRect(ctx, 88, 698, 572, 54, 27);
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+
+      ctx.fillStyle = "#111827";
+      ctx.font = "900 20px sans-serif";
+      ctx.fillText(displayRole, 374, 732);
+
+      // Editorial Motto Box
+      ctx.fillStyle = "#FFF9EC";
+      drawRoundRect(ctx, 84, 778, 584, 134, 20);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(17, 24, 39, 0.22)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#374151";
+      ctx.font = "italic bold 22px sans-serif";
+      wrapText(ctx, displayMotto, 376, 824, 530, 32);
+
+      // Dashed Perforation Line between Ticket Notches
+      ctx.save();
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.moveTo(76, 956);
+      ctx.lineTo(676, 956);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+      ctx.restore();
+
+      // Location & Date Row
+      ctx.fillStyle = "#111827";
+      ctx.font = "900 22px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("📍 CLUB SOLIMAR KM 27", 84, 1004);
+
+      ctx.textAlign = "right";
+      ctx.fillText("16 • ENE • 2027", 668, 1004);
+
+      // Compact Vector Barcode (cleanly separated from serial text)
+      const barPattern = [3, 2, 2, 3, 5, 2, 2, 2, 3, 2, 5, 3, 2, 2, 4, 2, 5, 2, 3, 2];
+      let bx = 84;
+      ctx.fillStyle = "#111827";
+      for (let i = 0; i < barPattern.length; i++) {
+        if (i % 2 === 0) {
+          ctx.fillRect(bx, 1030, barPattern[i] * 2.1, 30);
+        }
+        bx += barPattern[i] * 2.1 + 3;
+      }
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#4B5563";
+      ctx.font = "900 17px sans-serif";
+      ctx.fillText("PASS #OSK-027  •  EDICIÓN VERANO", 668, 1051);
+
+      const pngData = canvas.toDataURL("image/png");
+      const fileName = `Invitacion-VIP-Oskar27-${displayName.replace(/\s+/g, "_")}.png`;
+
+      const modalImg = document.getElementById("pass-modal-img");
+      const modalDl = document.getElementById("pass-modal-dl");
+      if (modalImg && modalDl) {
+        modalImg.src = pngData;
+        modalDl.href = pngData;
+        modalDl.download = fileName;
+        openModal("pass-modal");
+      }
+
+      const link = document.createElement("a");
+      link.download = fileName;
+      link.href = pngData;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("📸 ¡Tarjeta de Invitación VIP lista!");
+    }
+
     function downloadPassPNG() {
       const canvas = document.createElement("canvas");
-      canvas.width = 680;
-      canvas.height = 960;
+      canvas.width = 760;
+      canvas.height = 1160;
       const ctx = canvas.getContext("2d");
 
       const squadVal = document.getElementById("pass-input-squad").value.split("|");
@@ -3169,89 +3983,107 @@
       const displayRole = document.getElementById("pass-input-role").value;
       const displayMotto = getActiveMotto();
 
-      const grad = ctx.createLinearGradient(0, 0, 680, 960);
+      // Rich Festival Gradient Background
+      const grad = ctx.createLinearGradient(0, 0, 760, 1160);
       grad.addColorStop(0, squadColor);
       grad.addColorStop(1, "#FFD60A");
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 680, 960);
+      ctx.fillRect(0, 0, 760, 1160);
 
+      // Subtle Luxury Diagonal Stripes
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.lineWidth = 10;
+      for (let d = -1200; d < 2000; d += 34) {
+        ctx.beginPath();
+        ctx.moveTo(d, 0);
+        ctx.lineTo(d + 1160, 1160);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Outer Heavy Neo-Brutalist Frame
       ctx.lineWidth = 14;
       ctx.strokeStyle = "#111827";
-      ctx.strokeRect(14, 14, 652, 932);
+      ctx.strokeRect(7, 7, 746, 1146);
 
-      // Header perfectamente espaciado sin choques
+      // Top Lanyard Slot
+      ctx.fillStyle = "#FFF9EC";
+      drawRoundRect(ctx, 326, 28, 108, 20, 10);
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
+
+      // VIP Header Plate with Gold Border
       ctx.fillStyle = "#111827";
-      ctx.fillRect(46, 54, 588, 66);
-      ctx.fillStyle = "#FFD60A";
-      ctx.font = "900 24px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("🏆 ALCOHOLIMPIADAS OSKAR", 66, 96);
-      ctx.textAlign = "right";
-      ctx.fillText("ED. 27", 614, 96);
+      drawRoundRect(ctx, 46, 64, 668, 98, 24);
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#FFD60A";
+      ctx.stroke();
 
+      ctx.textAlign = "center";
       ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(210, 155, 260, 260);
-      ctx.lineWidth = 8;
-      ctx.strokeRect(210, 155, 260, 260);
+      ctx.font = "900 18px sans-serif";
+      ctx.fillText("✦  TARJETA DE INVITACIÓN VIP  ✦", 380, 96);
 
-      const img = new Image();
-      img.onload = function () {
-        ctx.drawImage(img, 235, 175, 210, 210);
+      ctx.fillStyle = "#FFD60A";
+      ctx.font = "900 31px sans-serif";
+      ctx.fillText("🏆 ALCOHOLIMPIADAS OSKAR 🔥", 380, 140);
 
-        ctx.fillStyle = "#111827";
-        ctx.fillRect(190, 395, 300, 44);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 22px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(squadShort, 340, 425);
+      // Vibe Pill with Shadow
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, 74, 182, 620, 40, 20);
+      ctx.fill();
 
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(46, 475, 588, 425);
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = "#111827";
-        ctx.strokeRect(46, 475, 588, 425);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
+      drawRoundRect(ctx, 68, 176, 620, 40, 20);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
 
-        ctx.fillStyle = "#111827";
-        ctx.font = "900 44px sans-serif";
-        ctx.fillText(displayName, 340, 560);
+      ctx.fillStyle = "#111827";
+      ctx.font = "900 16px sans-serif";
+      ctx.fillText("☀️ FESTIVAL DE VERANO • PISCINA, CILINDRO & JUERGA", 378, 202);
 
-        ctx.fillStyle = "#00C2FF";
-        ctx.fillRect(76, 595, 528, 52);
-        ctx.lineWidth = 5;
-        ctx.strokeRect(76, 595, 528, 52);
-        ctx.fillStyle = "#111827";
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillText(displayRole, 340, 628);
+      // Portrait Frame Shadow + Rounded Box
+      ctx.fillStyle = "#111827";
+      drawRoundRect(ctx, 252, 250, 272, 272, 36);
+      ctx.fill();
 
-        ctx.fillStyle = "#374151";
-        ctx.font = "italic bold 21px sans-serif";
-        wrapText(ctx, displayMotto, 340, 710, 510, 31);
+      const pGrad = ctx.createRadialGradient(380, 360, 20, 380, 376, 150);
+      pGrad.addColorStop(0, "#FFFDF7");
+      pGrad.addColorStop(1, "#FEF3C7");
+      ctx.fillStyle = pGrad;
+      drawRoundRect(ctx, 242, 240, 272, 272, 36);
+      ctx.fill();
+      ctx.lineWidth = 9;
+      ctx.strokeStyle = "#111827";
+      ctx.stroke();
 
-        ctx.fillStyle = "#111827";
-        ctx.font = "bold 21px sans-serif";
-        ctx.fillText("📍 CLUB SOLIMAR KM 27  •  16 ENERO 2027", 340, 862);
-
-        const pngData = canvas.toDataURL("image/png");
-        const fileName = `Credencial-Oskar27-${displayName.replace(/\s+/g, "_")}.png`;
-
-        const modalImg = document.getElementById("pass-modal-img");
-        const modalDl = document.getElementById("pass-modal-dl");
-        if (modalImg && modalDl) {
-          modalImg.src = pngData;
-          modalDl.href = pngData;
-          modalDl.download = fileName;
-          openModal("pass-modal");
-        }
-
-        const link = document.createElement("a");
-        link.download = fileName;
-        link.href = pngData;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast("📸 ¡Credencial VIP lista!");
-      };
-      img.src = svgToBase64Uri(selectedChar.svg);
+      if (selectedChar.isCustomPhoto && customPhotoData.img) {
+        drawCroppedPhoto(
+          ctx,
+          customPhotoData.img,
+          247,
+          245,
+          262,
+          customPhotoData.zoom,
+          customPhotoData.offsetX,
+          customPhotoData.offsetY,
+          31
+        );
+        finishPassPNGExport(canvas, ctx, squadShort, displayName, displayRole, displayMotto, squadColor);
+      } else {
+        const img = new Image();
+        img.onload = function () {
+          ctx.drawImage(img, 264, 260, 228, 228);
+          finishPassPNGExport(canvas, ctx, squadShort, displayName, displayRole, displayMotto, squadColor);
+        };
+        img.src = svgToBase64Uri(selectedChar.svg);
+      }
     }
 
     function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -3343,7 +4175,7 @@
           : rule.desc;
     }
 
-    // --- JUEGO 2: CAOS EN CÍRCULO (MODO PICOLO / TOZ) ---
+    // --- JUEGO 2: CAOS EN CÍRCULO ---
     let players = ["Oskar", "Camila", "Diego", "Valeria"];
     const chaosTemplates = [
       { tag: "VOTACIÓN GRUPAL", color: "#FFD60A", text: "A la cuenta de 3, señalen quién va a caer primero a la piscina. El más señalado toma 2 tragos 🏊‍♂️" },
@@ -3395,7 +4227,7 @@
       document.getElementById("chaos-text").textContent = item.text.replace("{P1}", p1).replace("{P2}", p2);
     }
 
-    // --- JUEGO 3: RULETA DE SHOTS (ALTA RESOLUCIÓN 640x640 + SALVAVIDAS + REGALAR SHOT) ---
+    // --- JUEGO 3: RULETA DE SHOTS ---
     const slices = [
       { label: "SHOT LIMPIO 🥃", color: "#FF5400", textColor: "#FFFFFF", detail: "Tómate 1 shot limpio sin hacer muecas mientras la ronda cuenta hasta 3." },
       { label: "¡TE SALVASTE! 😇", color: "#06D6A0", textColor: "#111827", detail: "Pase libre oficial: hoy te libraste de tomar en esta ronda con honores." },
@@ -3491,7 +4323,7 @@
       requestAnimationFrame(animate);
     }
 
-    // --- JUEGO 4: MEDALLERO EN VIVO ---
+    // --- JUEGO 4: MEDALLERO EN VIVO (NUBE EN TIEMPO REAL + LOCAL) ---
     const defaultScores = [
       { id: "rojo", name: "🔴 Equipo Rojo", bg: "#FECACA", pts: 0 },
       { id: "azul", name: "🔵 Equipo Azul", bg: "#BAE6FD", pts: 0 },
@@ -3499,22 +4331,24 @@
       { id: "verde", name: "🟢 Equipo Verde", bg: "#A7F3D0", pts: 0 }
     ];
 
+    let cloudScores = JSON.parse(localStorage.getItem("oskar27_scores") || "null") || JSON.parse(JSON.stringify(defaultScores));
+
     function getScores() {
-      return JSON.parse(localStorage.getItem("oskar27_scores") || "null") || JSON.parse(JSON.stringify(defaultScores));
+      return cloudScores;
     }
 
     function renderScores() {
       const box = document.getElementById("scoreboard-container");
       if (!box) return;
       const data = getScores();
-      const maxPts = Math.max(...data.map(d => d.pts));
+      const maxPts = Math.max(...data.map(d => Number(d.pts) || 0));
       box.innerHTML = data.map((t, i) => `
         <div class="score-card" style="background: ${t.bg};">
-          <div style="font-weight: 800; font-size: 0.92rem;">
-            ${t.pts > 0 && t.pts === maxPts ? "👑 " : ""}${t.name}
+          <div class="score-title">
+            ${(Number(t.pts) || 0) > 0 && (Number(t.pts) || 0) === maxPts ? "👑 " : ""}${esc(t.name)}
           </div>
-          <div class="score-num">${t.pts}</div>
-          <div style="display: flex; gap: 6px; justify-content: center;">
+          <div class="score-num">${Number(t.pts) || 0}</div>
+          <div class="score-actions">
             <button type="button" class="btn btn-white btn-sm" onclick="changeScore(${i}, -1)">-1</button>
             <button type="button" class="btn btn-sun btn-sm" onclick="changeScore(${i}, 1)">+1</button>
             <button type="button" class="btn btn-fire btn-sm" onclick="changeScore(${i}, 3)">+3 🏆</button>
@@ -3524,35 +4358,46 @@
     }
 
     function changeScore(idx, delta) {
-      const data = getScores();
-      data[idx].pts = Math.max(0, data[idx].pts + delta);
-      localStorage.setItem("oskar27_scores", JSON.stringify(data));
+      if (!cloudScores[idx]) return;
+      cloudScores[idx].pts = Math.max(0, (Number(cloudScores[idx].pts) || 0) + delta);
+      localStorage.setItem("oskar27_scores", JSON.stringify(cloudScores));
       renderScores();
+
+      if (cloudDb) {
+        const ptsRef = cloudDb.ref(`oskar27/scores/${idx}/pts`);
+        ptsRef.transaction(current => {
+          return Math.max(0, (Number(current) || 0) + delta);
+        }).catch(() => {
+          saveSharedData("scores", "oskar27_scores", cloudScores);
+        });
+      }
     }
 
     function resetScores() {
-      localStorage.setItem("oskar27_scores", JSON.stringify(defaultScores));
+      cloudScores = JSON.parse(JSON.stringify(defaultScores));
+      saveSharedData("scores", "oskar27_scores", cloudScores);
       renderScores();
       showToast("🏅 Medallero reiniciado a 0");
     }
 
     function finishGames() {
       const data = getScores();
-      const sorted = [...data].sort((a, b) => b.pts - a.pts);
+      const sorted = [...data].sort((a, b) => (Number(b.pts) || 0) - (Number(a.pts) || 0));
       const top = sorted[0];
-      const tied = sorted.filter(t => t.pts === top.pts && top.pts > 0);
+      const topPts = Number(top.pts) || 0;
+      const tied = sorted.filter(t => (Number(t.pts) || 0) === topPts && topPts > 0);
 
       const nameEl = document.getElementById("winner-team-name");
       const ptsEl = document.getElementById("winner-team-pts");
-      if (top.pts === 0) {
+      if (topPts === 0) {
         nameEl.textContent = "🤝 ¡AÚN NO HAY PUNTOS!";
         ptsEl.textContent = "Suma al menos 1 punto a los equipos antes de proclamar campeón.";
       } else if (tied.length > 1) {
         nameEl.textContent = "⚡ EMPATE: " + tied.map(t => t.name).join(" vs ");
-        ptsEl.textContent = `Empatados con ${top.pts} puntos — ¡Desempate con la Ruleta de Shots!`;
+        ptsEl.textContent = `Empatados con ${topPts} puntos — ¡Desempate con la Ruleta de Shots!`;
       } else {
         nameEl.textContent = top.name.toUpperCase();
-        ptsEl.textContent = `¡Campeón absoluto con ${top.pts} puntos!`;
+        ptsEl.textContent = `¡Campeón absoluto con ${topPts} puntos!`;
       }
       openModal("winner-modal");
     }
@@ -3624,10 +4469,12 @@
     }
 
     /* =========================================================
-       5. CARPOOL, REGALOS, PLAYLIST Y MURO CON FORO POP-UP
+       5. CARPOOL, REGALOS, PLAYLIST Y MURO CON FORO POP-UP (NUBE + LOCAL)
        ========================================================= */
+    let cloudCars = JSON.parse(localStorage.getItem("oskar27_cars") || "[]");
+
     function getCarpools() {
-      return JSON.parse(localStorage.getItem("oskar27_cars") || "[]");
+      return cloudCars;
     }
 
     function renderCarpools() {
@@ -3657,20 +4504,25 @@
       const driver = document.getElementById("car-driver").value.trim();
       const origin = document.getElementById("car-origin").value.trim();
       const seats = document.getElementById("car-seats").value;
-      if (!driver || !origin) {
-        showToast("⚠️ Pon tu nombre y distrito de salida");
+      if (!driver) {
+        showToast("⚠️ Escribe tu nombre primero");
+        document.getElementById("car-driver").focus();
         return;
       }
-      const cars = getCarpools();
-      cars.unshift({ driver, origin, seats, time: "Recién publicado" });
-      localStorage.setItem("oskar27_cars", JSON.stringify(cars));
+      if (!origin) {
+        showToast("⚠️ Escribe tu distrito de salida");
+        document.getElementById("car-origin").focus();
+        return;
+      }
+      cloudCars.unshift({ driver, origin, seats, time: "Recién publicado" });
+      saveSharedData("cars", "oskar27_cars", cloudCars);
       document.getElementById("car-driver").value = "";
       document.getElementById("car-origin").value = "";
       renderCarpools();
-      showToast("🚗 ¡Tu carro ya aparece en la lista!");
+      showToast("🚗 ¡Tu carro ya aparece para todos!");
     }
 
-    function openCarpoolModal() {
+    function populateCarpoolModal() {
       const cars = getCarpools();
       document.getElementById("forum-modal-title").textContent = `🚗 Carros Disponibles (${cars.length})`;
       document.getElementById("forum-modal-sub").textContent = "Invitados que vienen en auto propio y comparten asientos libres hacia el Club Solimar:";
@@ -3688,6 +4540,11 @@
           `;
         }).join("");
       }
+    }
+
+    function openCarpoolModal() {
+      activeForumModalType = "cars";
+      populateCarpoolModal();
       openModal("forum-modal");
     }
 
@@ -3708,12 +4565,15 @@
       { user: "Comité Olímpico", text: "🏆 Posta de relevos en el césped con vaso lleno en la frente" }
     ];
 
+    let cloudSongs = JSON.parse(localStorage.getItem("oskar27_songs_v2") || "null") || [...initSongs];
+    let cloudIdeas = JSON.parse(localStorage.getItem("oskar27_ideas_v2") || "null") || [...initIdeas];
+
     function getSongs() {
-      return JSON.parse(localStorage.getItem("oskar27_songs_v2") || "null") || [...initSongs];
+      return cloudSongs;
     }
 
     function getIdeas() {
-      return JSON.parse(localStorage.getItem("oskar27_ideas_v2") || "null") || [...initIdeas];
+      return cloudIdeas;
     }
 
     function renderFeeds() {
@@ -3730,20 +4590,22 @@
       if (ic) ic.textContent = ideas.length;
 
       songsBox.innerHTML = songs.map(s => {
-        const waSong = encodeURIComponent(`¡Hola Oskar! 🎶 ${s.user} sugiere este temazo para la playlist de las Alcoholimpiadas: ${s.text}`);
+        const author = s.user && String(s.user).trim() ? String(s.user).trim() : "Invitado";
+        const waSong = encodeURIComponent(`¡Hola Oskar! 🎶 ${author} sugiere este temazo para la playlist de las Alcoholimpiadas: ${s.text}`);
         return `
           <div class="wall-msg" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div style="min-width: 0;"><strong>${esc(s.user)}:</strong> ${esc(s.text)}</div>
+            <div style="min-width: 0;"><strong>${esc(author)}:</strong> ${esc(s.text)}</div>
             <a href="https://wa.me/51986644651?text=${waSong}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem; flex-shrink: 0;">📲 WA</a>
           </div>
         `;
       }).join("");
 
       ideasBox.innerHTML = ideas.map(i => {
-        const waIdea = encodeURIComponent(`¡Hola Oskar! 💬 ${i.user} dejó este reto/opinión para las Alcoholimpiadas: ${i.text}`);
+        const author = i.user && String(i.user).trim() ? String(i.user).trim() : "Invitado";
+        const waIdea = encodeURIComponent(`¡Hola Oskar! 💬 ${author} dejó este reto/opinión para las Alcoholimpiadas: ${i.text}`);
         return `
           <div class="wall-msg" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div style="min-width: 0;"><strong>${esc(i.user)}:</strong> ${esc(i.text)}</div>
+            <div style="min-width: 0;"><strong>${esc(author)}:</strong> ${esc(i.text)}</div>
             <a href="https://wa.me/51986644651?text=${waIdea}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="padding: 4px 9px; font-size: 0.72rem; flex-shrink: 0;">📲 WA</a>
           </div>
         `;
@@ -3752,67 +4614,157 @@
 
     function addSong() {
       const uEl = document.getElementById("song-user");
-      const u = uEl ? uEl.value.trim() : "Invitado";
+      const u = uEl ? uEl.value.trim() : "";
       const inp = document.getElementById("song-in");
-      if (uEl && !u) {
-        showToast("⚠️ Escribe tu nombre primero");
-        uEl.focus();
+      if (!u) {
+        showToast("⚠️ Escribe tu nombre primero para saber quién la propone");
+        if (uEl) uEl.focus();
         return;
       }
-      if (!inp.value.trim()) {
+      if (!inp || !inp.value.trim()) {
         showToast("⚠️ Escribe una canción o artista");
-        inp.focus();
+        if (inp) inp.focus();
         return;
       }
-      const arr = getSongs();
-      arr.unshift({ user: u, text: "🎶 " + inp.value.trim() });
-      localStorage.setItem("oskar27_songs_v2", JSON.stringify(arr));
+      cloudSongs.unshift({ user: u, text: "🎶 " + inp.value.trim() });
+      saveSharedData("songs", "oskar27_songs_v2", cloudSongs);
       inp.value = "";
       renderFeeds();
-      showToast("🎶 Temazo agregado al foro");
+      showToast(`🎶 ¡Agregado por ${u} para todos!`);
     }
 
     function addIdea() {
-      const u = document.getElementById("idea-user").value.trim();
-      const m = document.getElementById("idea-msg").value.trim();
+      const uEl = document.getElementById("idea-user");
+      const u = uEl ? uEl.value.trim() : "";
+      const mEl = document.getElementById("idea-msg");
+      const m = mEl ? mEl.value.trim() : "";
       if (!u) {
         showToast("⚠️ Escribe tu nombre primero");
-        document.getElementById("idea-user").focus();
+        if (uEl) uEl.focus();
         return;
       }
-      if (!m) return;
-      const arr = getIdeas();
-      arr.unshift({ user: u, text: "🔥 " + m });
-      localStorage.setItem("oskar27_ideas_v2", JSON.stringify(arr));
-      document.getElementById("idea-msg").value = "";
+      if (!m) {
+        showToast("⚠️ Escribe tu reto u opinión");
+        if (mEl) mEl.focus();
+        return;
+      }
+      cloudIdeas.unshift({ user: u, text: "🔥 " + m });
+      saveSharedData("ideas", "oskar27_ideas_v2", cloudIdeas);
+      mEl.value = "";
       renderFeeds();
-      showToast("💬 Publicado en el foro");
+      showToast(`💬 ¡Publicado por ${u} en el foro!`);
     }
 
-    function openForumModal(type) {
+    function populateForumModal(type) {
       const list = document.getElementById("forum-modal-list");
       if (type === "songs") {
         const songs = getSongs();
         document.getElementById("forum-modal-title").textContent = `🎧 Foro Completo de Temazos (${songs.length})`;
         document.getElementById("forum-modal-sub").textContent = "Todas las canciones sugeridas por los invitados para el DJ y el karaoke:";
-        list.innerHTML = songs.map((s, idx) => `
-          <div class="wall-msg">
-            <span style="background:var(--sun); border:1.5px solid var(--ink); border-radius:6px; padding:1px 6px; font-size:0.75rem; font-weight:800; margin-right:6px;">#${songs.length - idx}</span>
-            <strong>${esc(s.user)}:</strong> ${esc(s.text)}
-          </div>
-        `).join("");
-      } else {
+        list.innerHTML = songs.map((s, idx) => {
+          const author = s.user && String(s.user).trim() ? String(s.user).trim() : "Invitado";
+          return `
+            <div class="wall-msg">
+              <span style="background:var(--sun); border:1.5px solid var(--ink); border-radius:6px; padding:1px 6px; font-size:0.75rem; font-weight:800; margin-right:6px;">#${songs.length - idx}</span>
+              <strong>${esc(author)}:</strong> ${esc(s.text)}
+            </div>
+          `;
+        }).join("");
+      } else if (type === "ideas") {
         const ideas = getIdeas();
         document.getElementById("forum-modal-title").textContent = `💬 Foro Completo de Retos y Opiniones (${ideas.length})`;
         document.getElementById("forum-modal-sub").textContent = "Todas las propuestas de juegos, retos y mensajes dejados por los invitados:";
-        list.innerHTML = ideas.map((item, idx) => `
-          <div class="wall-msg">
-            <span style="background:var(--pool); border:1.5px solid var(--ink); border-radius:6px; padding:1px 6px; font-size:0.75rem; font-weight:800; margin-right:6px;">#${ideas.length - idx}</span>
-            <strong>${esc(item.user)}:</strong> ${esc(item.text)}
-          </div>
-        `).join("");
+        list.innerHTML = ideas.map((item, idx) => {
+          const author = item.user && String(item.user).trim() ? String(item.user).trim() : "Invitado";
+          return `
+            <div class="wall-msg">
+              <span style="background:var(--pool); border:1.5px solid var(--ink); border-radius:6px; padding:1px 6px; font-size:0.75rem; font-weight:800; margin-right:6px;">#${ideas.length - idx}</span>
+              <strong>${esc(author)}:</strong> ${esc(item.text)}
+            </div>
+          `;
+        }).join("");
+      } else if (type === "cars") {
+        populateCarpoolModal();
       }
+    }
+
+    function openForumModal(type) {
+      activeForumModalType = type;
+      populateForumModal(type);
       openModal("forum-modal");
+    }
+
+    function initCloudSync() {
+      if (typeof firebase === "undefined" || !FIREBASE_DB_URL || !FIREBASE_DB_URL.startsWith("https://")) {
+        setScoresSyncStatus("🟡 Modo local activo", "#FEF9C3");
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp({ databaseURL: FIREBASE_DB_URL.trim() });
+        }
+        cloudDb = firebase.database();
+
+        cloudDb.ref(".info/connected").on("value", snap => {
+          if (snap.val() === true) {
+            setScoresSyncStatus("🟢 Sincronizado en vivo en la nube", "#DCFCE7");
+          } else {
+            setScoresSyncStatus("🟡 Reconectando a la nube...", "#FEF9C3");
+          }
+        });
+
+        cloudDb.ref("oskar27/songs").on("value", snapshot => {
+          const val = snapshot.val();
+          if (val !== null) {
+            cloudSongs = normalizeFirebaseList(val);
+            localStorage.setItem("oskar27_songs_v2", JSON.stringify(cloudSongs));
+            renderFeeds();
+            if (activeForumModalType === "songs") populateForumModal("songs");
+          }
+        });
+
+        cloudDb.ref("oskar27/ideas").on("value", snapshot => {
+          const val = snapshot.val();
+          if (val !== null) {
+            cloudIdeas = normalizeFirebaseList(val);
+            localStorage.setItem("oskar27_ideas_v2", JSON.stringify(cloudIdeas));
+            renderFeeds();
+            if (activeForumModalType === "ideas") populateForumModal("ideas");
+          }
+        });
+
+        cloudDb.ref("oskar27/cars").on("value", snapshot => {
+          const val = snapshot.val();
+          if (val !== null) {
+            cloudCars = normalizeFirebaseList(val);
+            localStorage.setItem("oskar27_cars", JSON.stringify(cloudCars));
+            renderCarpools();
+            if (activeForumModalType === "cars") populateCarpoolModal();
+          }
+        });
+
+        cloudDb.ref("oskar27/scores").on("value", snapshot => {
+          const val = snapshot.val();
+          if (val !== null) {
+            const list = normalizeFirebaseList(val);
+            if (list.length) {
+              cloudScores = defaultScores.map((def, idx) => ({
+                ...def,
+                ...(list[idx] || {}),
+                pts: Number((list[idx] && list[idx].pts) || 0)
+              }));
+              localStorage.setItem("oskar27_scores", JSON.stringify(cloudScores));
+              renderScores();
+            }
+          } else {
+            cloudDb.ref("oskar27/scores").set(cloudScores).catch(() => {});
+          }
+        });
+      } catch (err) {
+        cloudDb = null;
+        setScoresSyncStatus("🟡 Modo local activo", "#FEF9C3");
+      }
     }
 
     function esc(s) {
@@ -4044,6 +4996,7 @@
       renderScores();
       renderCarpools();
       renderFeeds();
+      initCloudSync();
       bindSpotifyYieldListeners();
       initDtmfPlayer();
     }
