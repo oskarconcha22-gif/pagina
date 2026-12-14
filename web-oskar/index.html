@@ -1241,46 +1241,633 @@
     }
 
     /* =========================================================
-       CRONOGRAMA
+       ACTIVIDADES COMPACTAS + EXPLORADOR UNIFICADO (MAPA + CRONOGRAMA)
        ========================================================= */
+    .activities-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .activity-chip-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: transform 0.15s ease;
+    }
+
+    .activity-chip-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .activity-chip-card h3 {
+      font-size: 1.26rem;
+      margin-bottom: 4px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .activity-chip-card p {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.42;
+    }
+
     .tl-filter-bar {
       display: none;
     }
 
-    .tl-list {
-      max-width: 820px;
-      margin: 0 auto;
+    /* Unified Interactive Cockpit: Map + Schedule Side-by-Side */
+    .planner-cockpit {
+      background: #FFFFFF;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .planner-head {
+      background: #FFF9EC;
+      border-bottom: var(--border);
+      padding: 14px 18px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .tl-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 14px;
+    .planner-head-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .planner-head-title-row {
+      display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .planner-head-title-row h3 {
+      font-size: 1.5rem;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .planner-head-text p {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.38;
+      margin: 0;
+    }
+
+    .planner-rules-pill {
+      padding: 4px 10px !important;
+      font-size: 0.74rem !important;
+      border-radius: 999px !important;
+    }
+
+    .modality-bar {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .modality-btn {
       background: #FFFFFF;
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      border-radius: 18px;
-      padding: 14px 18px;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2.5px 2.5px 0px var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .modality-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+      background: #FEF9C3;
+    }
+
+    .modality-btn.active {
+      background: var(--ink);
+      color: var(--sun);
+    }
+
+    .planner-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      align-items: stretch;
+    }
+
+    /* Left Pane: Compact Croquis + Zone Pills + Active Zone Card */
+    .planner-map-pane {
+      background: #FFFDF7;
+      border-right: var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       min-width: 0;
+    }
+
+    .croquis-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2638 / 1472;
+      background: #E5E7EB;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 15px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .croquis-stage img.croquis-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .croquis-zoom-fab {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .croquis-zoom-fab:hover {
+      background: var(--sun);
+      transform: scale(1.04);
+    }
+
+    .croquis-zones-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: flex-start;
+    }
+
+    .zone-pill {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .zone-pill:hover {
+      background: #FEF08A;
+      transform: translateY(-1px);
+    }
+
+    .zone-pill.active {
+      background: var(--fire);
+      color: #FFFFFF;
+    }
+
+    .croquis-hotspot {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .croquis-hotspot:hover {
+      transform: translate(-50%, -50%) scale(1.3);
+      background: var(--sun);
+    }
+
+    .croquis-hotspot.active {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .croquis-pin {
+      position: absolute;
+      left: 65.8%;
+      top: 59.2%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      pointer-events: none;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .croquis-pin-pulse {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 84, 0, 0.38);
+      border: 2.5px solid var(--fire);
+      transform: translate(-50%, -50%);
+      animation: croquisPulse 1.6s ease-out infinite;
+    }
+
+    .croquis-pin-dot {
+      position: relative;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--sun);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 3px 8px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .croquis-pin-tag {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--sun);
+      border: 2px solid #FFFFFF;
+      box-shadow: 2.5px 2.5px 0px var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      z-index: 3;
+      animation: pinBob 1.5s ease-in-out infinite;
+    }
+
+    .croquis-pin.pin-align-right .croquis-pin-tag {
+      transform: translateX(-78%);
+    }
+
+    .croquis-pin.pin-align-left .croquis-pin-tag {
+      transform: translateX(-22%);
+    }
+
+    @keyframes croquisPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.55);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.05);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pinBob {
+      0%, 100% {
+        margin-bottom: 0px;
+      }
+      50% {
+        margin-bottom: 4px;
+      }
+    }
+
+    .croquis-info-bar {
+      background: var(--sun);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: auto;
+    }
+
+    .croquis-info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .croquis-zone-kicker {
+      display: inline-block;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      line-height: 1.25;
+    }
+
+    .croquis-tap-hint {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink);
+      opacity: 0.88;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .croquis-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      border-radius: 999px;
+      padding: 2.5px 9px;
+      font-family: inherit;
+      font-size: 0.67rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .croquis-return-btn:hover {
+      background: #FEF9C3;
+      transform: translateY(-1px);
+    }
+
+    .croquis-zone-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.12rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .croquis-zone-desc {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.36;
+    }
+
+    /* Right Pane: Scannable Compact Schedule List */
+    .planner-schedule-pane {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #FFFFFF;
+    }
+
+    .planner-list-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    #planner-count-badge {
+      background: #FFF9EC;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.68rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tl-row.return-flash {
+      animation: rowReturnFlash 0.9s ease;
+    }
+
+    @keyframes rowReturnFlash {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.018); box-shadow: 0 0 0 4px rgba(255, 84, 0, 0.35), 4px 4px 0px var(--fire); }
+      100% { transform: scale(1); }
+    }
+
+    .tl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 455px;
+      overflow-y: auto;
+      padding: 2px 4px 4px 2px;
+    }
+
+    .tl-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tl-list::-webkit-scrollbar-track {
+      background: #FFF9EC;
+      border-radius: 999px;
+    }
+
+    .tl-list::-webkit-scrollbar-thumb {
+      background: #111827;
+      border-radius: 999px;
+    }
+
+    .tl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #FFFDF9;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 14px;
+      padding: 9px 12px;
+      min-width: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tl-row:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+      background: #FFFBEB;
+    }
+
+    .tl-row.active-step {
+      background: #FEF9C3;
+      border-color: var(--fire);
+      box-shadow: 4px 4px 0px var(--fire);
     }
 
     .tl-row.tl-hidden {
       display: none !important;
     }
 
+    .tl-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .tl-time {
       background: var(--ink);
       color: var(--sun);
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.2rem;
+      font-size: 0.96rem;
       letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border-radius: 10px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      line-height: 1.2;
+    }
+
+    .tl-row[data-day="vie"] .tl-time {
+      background: var(--pool);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    .tl-row[data-day="dom"] .tl-time {
+      background: var(--mint);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    .tl-row-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tl-row.active-step .tl-row-meta {
+      background: var(--fire);
+      color: #FFFFFF;
+    }
+
+    .tl-row-desc {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    /* Fullscreen Croquis Modal */
+    .croquis-modal-box {
+      max-width: min(96vw, 1080px);
+      width: 100%;
+      max-height: 92vh;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .croquis-zoom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFF9EC;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .croquis-zoom-viewport {
+      width: 100%;
+      max-height: 62vh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #E5E7EB;
+      position: relative;
+    }
+
+    .croquis-zoom-canvas {
+      position: relative;
+      width: 100%;
+      min-width: 100%;
+      aspect-ratio: 2638 / 1472;
+      transition: width 0.22s ease;
+    }
+
+    .croquis-zoom-canvas img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .croquis-modal-zones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .croquis-modal-zones .zone-pill {
+      width: 100%;
       text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 5px 8px;
     }
 
     /* Pricing */
@@ -1742,36 +2329,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .tl-list {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        max-width: 100%;
-      }
-
-      .tl-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        align-items: start;
-        padding: 15px 16px;
-      }
-
-      .tl-time {
-        width: fit-content;
-        font-size: 1.05rem;
-        padding: 4px 11px;
-      }
-
-      .tl-row[data-day="vie"] .tl-time {
-        background: var(--pool);
-        color: var(--ink);
-        border: 2px solid var(--ink);
-      }
-
-      .tl-row[data-day="dom"] .tl-time {
-        background: var(--mint);
-        color: var(--ink);
-        border: 2px solid var(--ink);
+      .planner-body {
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
       }
     }
 
@@ -2016,53 +2575,183 @@
         box-shadow: 2px 2px 0px var(--ink);
       }
 
-      /* Cronograma móvil */
-      .tl-filter-bar {
-        gap: 6px;
+      /* Actividades y Cronograma Compacto Móvil */
+      .activities-mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 16px;
       }
 
-      .tl-filter-btn {
-        padding: 6px 11px;
+      .activity-chip-card {
+        padding: 10px 10px;
+        border-radius: 13px;
+      }
+
+      .activity-chip-card h3 {
+        font-size: 1.06rem;
+        margin-bottom: 3px;
+      }
+
+      .activity-chip-card p {
+        font-size: 0.74rem;
+        line-height: 1.35;
+      }
+
+      .planner-cockpit {
+        border-radius: 18px;
+      }
+
+      .planner-head {
+        padding: 11px 12px;
+        gap: 9px;
+      }
+
+      .planner-head-title-row h3 {
+        font-size: 1.28rem;
+      }
+
+      .planner-head-text p {
+        font-size: 0.77rem;
+      }
+
+      .modality-bar {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 5px;
+      }
+
+      .modality-btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 5px;
+        font-size: 0.71rem;
+        gap: 3px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.15;
+      }
+
+      .planner-body {
+        grid-template-columns: 1fr;
+      }
+
+      .planner-map-pane {
+        border-right: none;
+        border-bottom: var(--border);
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .croquis-stage {
+        max-width: 440px;
+        margin: 0 auto;
+        border-radius: 12px;
+      }
+
+      .croquis-zones-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .croquis-zones-bar .zone-pill {
+        width: 100%;
+        text-align: center;
+        font-size: 0.68rem;
+        padding: 5px 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zone-pill {
+        font-size: 0.69rem;
+        padding: 4px 8px;
+      }
+
+      .croquis-modal-box {
+        padding: 14px 12px;
+        gap: 8px;
+      }
+
+      .croquis-zoom-toolbar {
+        padding: 6px 8px;
+        gap: 5px;
+      }
+
+      .croquis-zoom-viewport {
+        max-height: 44vh;
+      }
+
+      .croquis-modal-zones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .croquis-modal-zones .zone-pill {
+        font-size: 0.68rem;
+        padding: 5px 6px;
+      }
+
+      .croquis-pin-tag {
+        font-size: 0.63rem;
+        padding: 2.5px 7px;
+      }
+
+      .croquis-info-bar {
+        padding: 8px 10px;
+        border-radius: 11px;
+      }
+
+      .croquis-zone-title {
+        font-size: 1.02rem;
+      }
+
+      .croquis-zone-desc {
         font-size: 0.75rem;
+        line-height: 1.32;
+      }
+
+      .planner-schedule-pane {
+        padding: 10px;
       }
 
       .tl-list {
+        max-height: none;
+        overflow-y: visible;
         position: relative;
-        padding-left: 20px;
-        gap: 10px;
+        padding: 0 0 0 16px;
+        gap: 8px;
       }
 
       .tl-list::before {
         content: "";
         position: absolute;
-        left: 6px;
-        top: 14px;
-        bottom: 14px;
-        width: 3px;
+        left: 4px;
+        top: 12px;
+        bottom: 12px;
+        width: 2.5px;
         background: var(--ink);
         border-radius: 3px;
       }
 
       .tl-row {
         position: relative;
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 12px 13px;
-        border-radius: 15px;
-        font-size: 0.87rem;
-        line-height: 1.45;
+        gap: 4px;
+        padding: 9px 10px;
+        border-radius: 12px;
       }
 
       .tl-row::before {
         content: "";
         position: absolute;
-        left: -20px;
-        top: 17px;
-        width: 13px;
-        height: 13px;
+        left: -17px;
+        top: 13px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
         background: var(--sun);
-        border: 3px solid var(--ink);
+        border: 2.5px solid var(--ink);
         z-index: 2;
       }
 
@@ -2079,24 +2768,18 @@
       }
 
       .tl-time {
-        display: inline-block;
-        width: fit-content;
-        font-size: 0.94rem;
-        padding: 3px 10px;
-        border-radius: 8px;
-        text-align: left;
+        font-size: 0.85rem;
+        padding: 2px 7px;
       }
 
-      .tl-row[data-day="vie"] .tl-time {
-        background: var(--pool);
-        color: var(--ink);
-        border: 2px solid var(--ink);
+      .tl-row-meta {
+        font-size: 0.65rem;
+        padding: 1.5px 7px;
       }
 
-      .tl-row[data-day="dom"] .tl-time {
-        background: var(--mint);
-        color: var(--ink);
-        border: 2px solid var(--ink);
+      .tl-row-desc {
+        font-size: 0.79rem;
+        line-height: 1.35;
       }
 
       .carpool-top-inputs {
@@ -2118,12 +2801,38 @@
 
       .dtmf-float-wrap {
         right: 10px;
-        bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dtmf-float-wrap .dtmf-panel {
+        position: fixed;
+        right: 10px;
+        bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .dtmf-badge {
+        padding: 4px 9px;
+        font-size: 0.66rem;
+        box-shadow: 2px 2px 0px var(--ink);
       }
 
       .dtmf-circle-btn {
-        width: 48px;
-        height: 48px;
+        width: 38px;
+        height: 38px;
+        box-shadow: 2.5px 2.5px 0px var(--ink);
+      }
+
+      .dtmf-eq {
+        height: 14px;
+        gap: 2px;
+      }
+
+      .dtmf-eq span {
+        width: 3px;
+        height: 6px;
       }
     }
 
@@ -2567,106 +3276,205 @@
        ========================================================= -->
   <section id="programa">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head" style="margin-bottom: 18px;">
         <span class="sec-tag" style="background: var(--mint);">El Plan del Finde</span>
         <h2>Actividades y Mini-Cronograma</h2>
         <p>Todo lo que va a pasar en el Club Solimar desde el viernes 15 hasta el domingo 17 de enero.</p>
       </div>
 
-      <div class="grid-3" style="margin-bottom: 24px;">
-        <div class="neo-card">
+      <!-- 6 ACTIVIDADES EN FORMATO COMPACTO -->
+      <div class="activities-mini-grid">
+        <div class="activity-chip-card">
           <h3>🏆 Alcoholimpiadas</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Competencia por equipos de colores con juegos en el césped, postas, beer pong, vóley y dinámicas sorpresa del Comité Olímpico.
-          </p>
+          <p>Competencia por equipos de colores con juegos en el césped, postas, beer pong, vóley y dinámicas del Comité Olímpico.</p>
         </div>
 
-        <div class="neo-card">
+        <div class="activity-chip-card">
           <h3>🍖 Cilindrada + Raspadillas</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Pollo al cilindro jugoso, hot dogs con miel, tocino y queso crema, ensalada fresca y raspadillas heladas para el calor.
-          </p>
+          <p>Pollo al cilindro jugoso, hot dogs con miel, tocino y queso crema, ensalada fresca y raspadillas heladas para el calor.</p>
         </div>
 
-        <div class="neo-card" style="background: #E0F2FE;">
+        <div class="activity-chip-card" style="background: #E0F2FE;">
           <h3>🏊‍♂️ Piscina del Club y Playa</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink);">
-            Piscina grande del club (ingreso por grupos de 10–12) y salida frente al mar. <strong>Dato clave:</strong> la piscina cuesta <strong>S/ 10</strong>, pero para el <strong>Team Bungalow es GRATIS (S/ 0)</strong>.
-          </p>
+          <p>Piscina grande (grupos de 10–12) y salida al mar. <strong>Dato clave:</strong> cuesta <strong>S/ 10</strong>, pero para <strong>Team Bungalow es GRATIS (S/ 0)</strong>.</p>
         </div>
 
-        <div class="neo-card">
-          <h3>🏐 Vóley y Fútbol en Cancha</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Nadie sabe jugar bien, pero igual se arma con piconería, barra y puntos para el medallero 😂.
-          </p>
+        <div class="activity-chip-card">
+          <h3>🏐 Vóley y Fútbol</h3>
+          <p>Nadie sabe jugar bien, pero igual se arma con piconería, barra y puntos para el medallero 😂.</p>
         </div>
 
-        <div class="neo-card">
+        <div class="activity-chip-card">
           <h3>🔥 Fogata Nocturna</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Cuando cae la noche en el Km 27 prendemos fogata para brindar y contar historias bajo las estrellas.
-          </p>
+          <p>Cuando cae la noche en el Km 27 prendemos fogata frente al mar para brindar y contar historias bajo las estrellas.</p>
         </div>
 
-        <div class="neo-card">
+        <div class="activity-chip-card">
           <h3>🎤 Karaoke con Proyector</h3>
-          <p style="font-size: 0.91rem; font-weight: 600; color: var(--ink-soft);">
-            Casa con luces de fiesta, proyector gigante y parlante a tope hasta la madrugada.
-          </p>
+          <p>Casa con luces de fiesta, proyector gigante en paredes blancas y parlante a tope hasta la madrugada.</p>
         </div>
       </div>
 
-      <div style="max-width: 820px; margin: 0 auto 22px; background: var(--sun); border: var(--border); box-shadow: var(--shadow-sm); border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-        <div style="font-weight: 800; font-size: 0.92rem; flex: 1; min-width: 200px;">
-          📜 <strong>Antes de arrancar:</strong> Échale un ojo rápido a las Reglas de Oro de la Juerga (buena vibra, cero peleas y seguridad).
-        </div>
-        <button type="button" class="btn btn-white btn-sm" onclick="openModal('rules-modal')">Ver Reglas de Oro 👀</button>
-      </div>
+      <!-- EXPLORADOR UNIFICADO: MAPA INTERACTIVO + CRONOGRAMA SINCRONIZADO -->
+      <div class="planner-cockpit" id="croquis-card">
+        <div class="planner-head">
+          <div class="planner-head-text">
+            <div class="planner-head-title-row">
+              <h3>🗺️ Mapa + Cronograma en Vivo</h3>
+              <button type="button" class="btn btn-white btn-sm planner-rules-pill" onclick="openModal('rules-modal')">📜 Reglas de Oro</button>
+            </div>
+            <p>Toca cualquier hora (o un punto del plano) y mira <strong>dónde estaremos en cada momento</strong>:</p>
+          </div>
 
-      <div class="tl-filter-bar" role="tablist" aria-label="Filtrar cronograma por día">
-        <button type="button" class="tl-filter-btn active" onclick="filterTimeline('all', this)">📋 Todo el Finde</button>
-        <button type="button" class="tl-filter-btn" onclick="filterTimeline('vie', this)">🛏️ Vie 15</button>
-        <button type="button" class="tl-filter-btn" onclick="filterTimeline('sab', this)">🔥 Sáb 16 (Central)</button>
-        <button type="button" class="tl-filter-btn" onclick="filterTimeline('dom', this)">☀️ Dom 17</button>
-      </div>
+          <!-- SELECTOR DE MODALIDAD (1 SOLA FILA) -->
+          <div class="modality-bar" role="tablist" aria-label="Seleccionar modalidad de asistencia">
+            <button type="button" class="modality-btn active" data-mode="all" onclick="setScheduleModality('all', this)">
+              👀 Todo el Finde
+            </button>
+            <button type="button" class="modality-btn" data-mode="sleep" onclick="setScheduleModality('sleep', this)">
+              🏕️ Me quedo a dormir
+            </button>
+            <button type="button" class="modality-btn" data-mode="sat" onclick="setScheduleModality('sat', this)">
+              ⚡ Solo Sábado
+            </button>
+          </div>
+        </div>
 
-      <div class="tl-list" id="timeline-list">
-        <div class="tl-row" data-day="vie">
-          <div class="tl-time">VIE 15 • TARDE</div>
-          <div><strong>Previa Team Bungalow 🛏️:</strong> Check-in frente a la piscina, abastecimiento de refri/cocina y previa chill.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">SÁB 16 • 10:00 AM</div>
-          <div><strong>Salida desde San Borja 🚐:</strong> Punto de encuentro de la minivan privada rumbo al Km 27 (25–30 min aprox.).</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">11:30 AM</div>
-          <div><strong>Llegada a Solimar & Carpas ⛺:</strong> Instalación de <em>Supervivientes del Césped</em> en el campo gigante y apertura de chelas.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">12:30 PM</div>
-          <div><strong>Inauguración, Ruleta & Piscina 🏆:</strong> Formación de equipos de colores, giro de Ruleta de Shots para empilarnos y chapuzón.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">02:30 PM</div>
-          <div><strong>¡Gran Cilindrada y Raspadillas! 🍖🍧:</strong> Pollo al cilindro, hot dogs especiales, ensalada y raspadillas.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">04:30 PM</div>
-          <div><strong>Vóley, Costales & Quemados en Césped 🏐:</strong> Ronda decisiva en cancha y área verde para definir al campeón de los 27 de Oskar.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">07:30 PM</div>
-          <div><strong>Premiación y Fogata 🔥:</strong> Coronación del equipo ganador en el Medallero, brindis cumpleañero y fogata nocturna.</div>
-        </div>
-        <div class="tl-row" data-day="sab">
-          <div class="tl-time">09:30 PM - AM</div>
-          <div><strong>Karaoke con Proyector & Juerga 🎤:</strong> Luces, parlante y temazos hasta que el cuerpo aguante.</div>
-        </div>
-        <div class="tl-row" data-day="dom">
-          <div class="tl-time">DOM 17 • AM</div>
-          <div><strong>Desayuno y Retorno ☀️:</strong> Último chapuzón, recogida de campamento y vuelta a Lima.</div>
+        <div class="planner-body">
+          <!-- COLUMNA IZQUIERDA: PLANO COMPACTO + ZONAS + RESUMEN DEL LUGAR -->
+          <div class="planner-map-pane">
+            <div class="croquis-stage" id="croquis-stage">
+              <img src="croquis.png" alt="Croquis interactivo del Club Solimar Km 27" class="croquis-img" />
+              <button type="button" class="croquis-zoom-fab" onclick="openCroquisModal()" title="Ampliar plano en pantalla completa">
+                🔍 Ampliar Plano
+              </button>
+
+              <!-- Puntos clicables en el plano -->
+              <button type="button" class="croquis-hotspot active" data-zone="bungalows" style="left: 65.8%; top: 59.2%;" title="Bungalows (Vie y Dom)" aria-label="Bungalows" onclick="selectCroquisZone('bungalows', true)"></button>
+              <button type="button" class="croquis-hotspot" data-zone="cancha1" style="left: 39.4%; top: 30.2%;" title="Cancha de Fútbol 1 (Sábado Juegos)" aria-label="Cancha de Fútbol 1" onclick="selectCroquisZone('cancha1', true)"></button>
+              <button type="button" class="croquis-hotspot" data-zone="casa" style="left: 78.6%; top: 76.8%;" title="Casa de Oskar (Sábado Base Central)" aria-label="Casa de Oskar" onclick="selectCroquisZone('casa', true)"></button>
+              <button type="button" class="croquis-hotspot" data-zone="piscina2" style="left: 81.1%; top: 71.5%;" title="Piscina 2do Piso (Casa de Oskar)" aria-label="Piscina 2do Piso" onclick="selectCroquisZone('piscina2', true)"></button>
+              <button type="button" class="croquis-hotspot" data-zone="piscina1" style="left: 63.6%; top: 73.1%;" title="Piscina 1 del Club" aria-label="Piscina 1" onclick="selectCroquisZone('piscina1', true)"></button>
+              <button type="button" class="croquis-hotspot" data-zone="fogata" style="left: 55.4%; top: 88.7%;" title="Fogata en la Playa" aria-label="Fogata en la Playa" onclick="selectCroquisZone('fogata', true)"></button>
+
+              <div class="croquis-pin" id="croquis-pin" style="left: 65.8%; top: 59.2%;">
+                <div class="croquis-pin-pulse"></div>
+                <div class="croquis-pin-dot"></div>
+                <div class="croquis-pin-tag" id="croquis-pin-label">🛏️ Bungalows</div>
+              </div>
+            </div>
+
+            <!-- PILLS RÁPIDOS DE ZONAS -->
+            <div class="croquis-zones-bar" aria-label="Zonas rápidas del club">
+              <button type="button" class="zone-pill active" data-zone="bungalows" onclick="selectCroquisZone('bungalows', true)">🛏️ Bungalows</button>
+              <button type="button" class="zone-pill" data-zone="cancha1" onclick="selectCroquisZone('cancha1', true)">⚽ Cancha 1</button>
+              <button type="button" class="zone-pill" data-zone="casa" onclick="selectCroquisZone('casa', true)">🏠 Casa Oskar</button>
+              <button type="button" class="zone-pill" data-zone="piscina2" onclick="selectCroquisZone('piscina2', true)">🏊‍♂️ Piscina 2°</button>
+              <button type="button" class="zone-pill" data-zone="piscina1" onclick="selectCroquisZone('piscina1', true)">💦 Piscina 1</button>
+              <button type="button" class="zone-pill" data-zone="fogata" onclick="selectCroquisZone('fogata', true)">🔥 Fogata</button>
+            </div>
+
+            <!-- TARJETA AMARILLA DE UBICACIÓN ACTIVA -->
+            <div class="croquis-info-bar" id="croquis-info-bar">
+              <div class="croquis-info-top">
+                <span class="croquis-zone-kicker" id="croquis-zone-step">📍 ZONA ACTIVA EN EL PLANO</span>
+                <span class="croquis-tap-hint" id="croquis-tap-hint">👆 Toca una hora</span>
+                <button type="button" class="croquis-return-btn" id="croquis-return-btn" style="display: none;" onclick="scrollBackToActiveSchedule()">↩ Volver al horario</button>
+              </div>
+              <div class="croquis-zone-title" id="croquis-zone-title">🛏️ Bungalows (Estadía Viernes y Domingo)</div>
+              <div class="croquis-zone-desc" id="croquis-zone-desc">Zona de descanso exclusivo para dormir (Viernes y Domingo) del Team Bungalow frente a la piscina principal del club.</div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: CRONOGRAMA SCANNABLE -->
+          <div class="planner-schedule-pane">
+            <div class="planner-list-label">
+              <span>🗓️ HORARIOS DEL FINDE</span>
+              <span id="planner-count-badge">10 momentos</span>
+            </div>
+
+            <div class="tl-list" id="timeline-list">
+              <div class="tl-row active-step" data-day="vie" data-stay="sleep" data-zone="bungalows" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">VIE 15 • 11:00 AM</span>
+                  <span class="tl-row-meta">📍 Bungalows (Vie–Dom)</span>
+                </div>
+                <div class="tl-row-desc"><strong>Check-in y Estadía en Bungalows 🛏️⛺:</strong> Llegada, check-in en Bungalows (uso exclusivo para dormir, Vie–Dom) y armado de carpas.</div>
+              </div>
+
+              <div class="tl-row" data-day="vie" data-stay="sleep" data-zone="piscina1" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">VIE 15 • 02:30 PM</span>
+                  <span class="tl-row-meta">📍 Piscina 1 (Club)</span>
+                </div>
+                <div class="tl-row-desc"><strong>Tarde de Piscina y Previa Chill 🏊‍♂️🍻:</strong> Primer chapuzón del finde frente a los bungalows, refrescos y previa relajada.</div>
+              </div>
+
+              <div class="tl-row" data-day="vie" data-stay="sleep" data-zone="casa" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">VIE 15 • 00:00 AM</span>
+                  <span class="tl-row-meta">📍 Casa de Oskar</span>
+                </div>
+                <div class="tl-row-desc"><strong>Noche de Pelis & 1er Happy Birthday 🎬🎂:</strong> Noche de pelis con proyector en paredes blancas y <strong>1er Happy Birthday oficial</strong> a medianoche en casa.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="casa" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 10:00 AM</span>
+                  <span class="tl-row-meta">📍 Casa de Oskar</span>
+                </div>
+                <div class="tl-row-desc"><strong>Llegada y Encuentro en Casa 🚐🪪:</strong> Salida desde San Borja (10:00 AM), registro con DNI físico en portería y encuentro directo en la Casa de Oskar.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="piscina2" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 11:30 AM</span>
+                  <span class="tl-row-meta">📍 Piscina 2do Piso (Casa)</span>
+                </div>
+                <div class="tl-row-desc"><strong>Bienvenida, Ruleta & Piscina 2do Piso 🎡🏊‍♂️:</strong> Bienvenida en casa, Ruleta de Shots, fotos en el espejo gigante y <strong>piscina privada en el 2do piso</strong>.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="casa" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 02:30 PM</span>
+                  <span class="tl-row-meta">📍 Casa de Oskar</span>
+                </div>
+                <div class="tl-row-desc"><strong>Gran Cilindrada Completa en Casa 🍖🍧:</strong> Pollo al cilindro, hot dogs especiales, ensalada y raspadillas opcionales en la Casa de Oskar.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="cancha1" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 04:30 PM</span>
+                  <span class="tl-row-meta">📍 Cancha Fútbol 1 (Juegos)</span>
+                </div>
+                <div class="tl-row-desc"><strong>Olimpiadas en Cancha de Fútbol 1 🏆⚽:</strong> Todos los juegos en la Cancha de Fútbol 1 y área verde: fútbol/penales, vóley, quemados, costales con vaso y tiro y afloja.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="fogata" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 07:30 PM</span>
+                  <span class="tl-row-meta">📍 Fogata en la Playa</span>
+                </div>
+                <div class="tl-row-desc"><strong>Fogata en la Playa & 2do Happy Birthday 🔥🎂:</strong> <strong>Fogata en la Playa</strong> (frente a la casa), premiación del equipo campeón y <strong>2do Happy Birthday</strong> con torta.</div>
+              </div>
+
+              <div class="tl-row" data-day="sab" data-stay="both" data-zone="casa" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">SÁB 16 • 09:30 PM - AM</span>
+                  <span class="tl-row-meta">📍 Casa de Oskar</span>
+                </div>
+                <div class="tl-row-desc"><strong>Karaoke con Proyector & Fiesta en Casa 🎤✨:</strong> Regreso a la Casa de Oskar: karaoke con proyector en paredes blancas, luces y fiesta hasta madrugada.</div>
+              </div>
+
+              <div class="tl-row" data-day="dom" data-stay="sleep" data-zone="bungalows" role="button" tabindex="0" onclick="selectScheduleRow(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScheduleRow(this);}">
+                <div class="tl-row-top">
+                  <span class="tl-time">DOM 17 • AM / TARDE</span>
+                  <span class="tl-row-meta">📍 Bungalows (Check-out)</span>
+                </div>
+                <div class="tl-row-desc"><strong>Desayuno Resucitador & Check-out Bungalows ☀️🛏️:</strong> Desayuno resucitador, último chapuzón frente a los bungalows y check-out de estadía (Vie–Dom).</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2935,7 +3743,7 @@
           <div class="wall-feed" id="songs-feed"></div>
           <div style="margin-top: 12px;">
             <button type="button" class="btn btn-sun btn-sm" style="width: 100%; white-space: normal;" onclick="openForumModal('songs')">
-              📋 VER FORO COMPLETO DE TEMAZOS (<span id="songs-count">0</span>)
+              <span>📋 VER FORO COMPLETO DE TEMAZOS (<span id="songs-count">0</span>)</span>
             </button>
           </div>
         </div>
@@ -2955,7 +3763,7 @@
           <div class="wall-feed" id="ideas-feed"></div>
           <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
             <button type="button" class="btn btn-pool btn-sm" style="width: 100%; white-space: normal;" onclick="openForumModal('ideas')">
-              📋 VER FORO COMPLETO DE RETOS Y OPINIONES (<span id="ideas-count">0</span>)
+              <span>📋 VER FORO COMPLETO DE RETOS Y OPINIONES (<span id="ideas-count">0</span>)</span>
             </button>
             <a href="https://wa.me/51986644651?text=Hola%20Oskar%2C%20aquí%20mando%20fotos%20para%20el%20álbum%20de%20las%20Alcoholimpiadas%20%F0%9F%93%B8" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="width: 100%; white-space: normal;">📸 Enviar Fotos al Álbum Oficial</a>
           </div>
@@ -3095,7 +3903,7 @@
             </select>
           </div>
 
-          <button type="button" class="btn btn-wa" style="width: 100%; white-space: normal;" onclick="sendRSVP()">
+          <button type="button" class="btn btn-wa" style="width: 100%; padding-left: 12px; padding-right: 12px; font-size: 0.88rem;" onclick="sendRSVP()">
             Confirmar Asistencia por WhatsApp 🚀
           </button>
         </div>
@@ -3219,6 +4027,49 @@
     </div>
   </div>
 
+  <!-- POP-UP 5: CROQUIS AMPLIADO FULLSCREEN -->
+  <div class="modal-overlay" id="croquis-modal" onclick="closeModalOnBg(event, 'croquis-modal')">
+    <div class="modal-box croquis-modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('croquis-modal')">✕</button>
+      <div style="padding-right: 38px;">
+        <span class="sticker" style="background: var(--mint); margin-bottom: 6px;">Mapa Fullscreen • Club Solimar Km 27</span>
+        <h3 id="modal-croquis-title" style="font-size: 1.55rem; margin-bottom: 2px;">🛏️ Bungalows (Solo dormir)</h3>
+        <p id="modal-croquis-desc" style="font-size: 0.83rem; font-weight: 600; color: var(--ink-soft);">
+          Zona de descanso exclusivo para dormir del Team Bungalow frente a la piscina principal del club.
+        </p>
+      </div>
+
+      <div class="croquis-zoom-toolbar">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" class="btn btn-white btn-sm" onclick="adjustCroquisModalZoom(-0.35)">➖ Alejar</button>
+          <button type="button" class="btn btn-sun btn-sm" id="croquis-zoom-badge" onclick="setCroquisModalZoom(1)" title="Restablecer zoom">🔄 100%</button>
+          <button type="button" class="btn btn-pool btn-sm" onclick="adjustCroquisModalZoom(0.35)">➕ Acercar</button>
+        </div>
+        <span style="font-size: 0.72rem; font-weight: 700; color: var(--ink-soft);">👆 Pellizca o desliza para explorar</span>
+      </div>
+
+      <div class="croquis-zoom-viewport" id="croquis-zoom-viewport">
+        <div class="croquis-zoom-canvas" id="croquis-zoom-canvas">
+          <img src="croquis.png" alt="Plano ampliado Club Solimar" />
+          <div class="croquis-pin" id="modal-croquis-pin" style="left: 65.8%; top: 59.2%;">
+            <div class="croquis-pin-pulse"></div>
+            <div class="croquis-pin-dot"></div>
+            <div class="croquis-pin-tag" id="modal-croquis-pin-label">🛏️ Bungalows</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="croquis-modal-zones">
+        <button type="button" class="zone-pill active" data-zone="bungalows" onclick="selectCroquisZone('bungalows', true)">🛏️ Bungalows (Vie–Dom)</button>
+        <button type="button" class="zone-pill" data-zone="cancha1" onclick="selectCroquisZone('cancha1', true)">⚽ Cancha 1 (Sáb Juegos)</button>
+        <button type="button" class="zone-pill" data-zone="casa" onclick="selectCroquisZone('casa', true)">🏠 Casa Oskar (Sáb Base)</button>
+        <button type="button" class="zone-pill" data-zone="piscina2" onclick="selectCroquisZone('piscina2', true)">🏊‍♂️ Piscina 2do Piso</button>
+        <button type="button" class="zone-pill" data-zone="piscina1" onclick="selectCroquisZone('piscina1', true)">💦 Piscina 1 (Club)</button>
+        <button type="button" class="zone-pill" data-zone="fogata" onclick="selectCroquisZone('fogata', true)">🔥 Fogata Playa (Noche)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE & IPAD BOTTOM DOCK -->
   <nav class="mobile-dock" aria-label="Navegación rápida móvil">
     <a href="#credencial">🎟️ Invitación</a>
@@ -3263,7 +4114,7 @@
       </div>
     </div>
 
-    <span class="dtmf-badge" id="dtmf-mini-label">DtMF • Pausa</span>
+    <span class="dtmf-badge" id="dtmf-mini-label">DtMF • Play</span>
     <div style="display: flex; align-items: center; gap: 6px;">
       <button type="button" onclick="toggleDtmfPanel()" title="Controles de DtMF" style="background: #FFFFFF; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0px var(--ink); border-radius: 999px; padding: 5px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer;">
         ⚙
@@ -3383,19 +4234,223 @@
     }
 
     /* =========================================================
-       FILTRO DE DÍAS DEL CRONOGRAMA (CELULAR / IPAD)
+       CROQUIS INTERACTIVO SINCRONIZADO CON EL CRONOGRAMA
        ========================================================= */
-    function filterTimeline(day, btn) {
-      document.querySelectorAll(".tl-filter-btn").forEach(b => b.classList.remove("active"));
+    const croquisZones = {
+      bungalows: {
+        shortLabel: "🛏️ Bungalows",
+        title: "🛏️ Bungalows (Estadía Viernes y Domingo)",
+        desc: "Zona de descanso exclusivo para dormir (Viernes y Domingo) del Team Bungalow frente a la piscina principal del club.",
+        left: 65.8,
+        top: 59.2
+      },
+      cancha1: {
+        shortLabel: "⚽ Cancha Fútbol 1",
+        title: "⚽ Cancha de Fútbol 1 (Juegos del Sábado)",
+        desc: "Sede oficial de las competencias del sábado: fútbol/penales, vóley, quemados, carrera de costales con vaso y tiro y afloja.",
+        left: 39.4,
+        top: 30.2
+      },
+      casa: {
+        shortLabel: "🏠 Casa de Oskar",
+        title: "🏠 Casa de Oskar (Base Central del Sábado)",
+        desc: "Casa moderna de dos pisos en la esquina inferior derecha: casi todo el sábado pasa aquí (bienvenida, cilindrada, proyector en paredes blancas, karaoke y fiesta).",
+        left: 78.6,
+        top: 76.8
+      },
+      piscina2: {
+        shortLabel: "🏊‍♂️ Piscina 2do Piso",
+        title: "🏊‍♂️ Piscina 2do Piso (Casa de Oskar)",
+        desc: "Terraza abierta en el segundo piso de la Casa de Oskar con piscina privada, Ruleta de Shots, zona chill y espejo gigante para fotos.",
+        left: 81.1,
+        top: 71.5
+      },
+      piscina1: {
+        shortLabel: "💦 Piscina 1",
+        title: "💦 Piscina 1 del Club (Frente a Bungalows)",
+        desc: "Piscina grande del club frente a los bungalows (ingreso por grupos de 10–12 personas). Gratis (S/ 0) para Team Bungalow y S/ 10 para externos.",
+        left: 63.6,
+        top: 73.1
+      },
+      fogata: {
+        shortLabel: "🔥 Fogata Playa",
+        title: "🔥 Fogata en la Playa (Sábado Noche)",
+        desc: "En la arena frente a la casa: fogata nocturna, premiación del equipo campeón y 2do Happy Birthday con torta antes de volver a la casa.",
+        left: 55.4,
+        top: 88.7
+      }
+    };
+
+    let currentCroquisZone = "bungalows";
+    let croquisModalZoom = 1;
+
+    function applyPinPosition(pinEl, labelEl, zone) {
+      if (!pinEl || !zone) return;
+      pinEl.style.left = zone.left.toFixed(1) + "%";
+      pinEl.style.top = zone.top.toFixed(1) + "%";
+      pinEl.classList.remove("pin-align-right", "pin-align-left");
+      if (zone.left >= 74) {
+        pinEl.classList.add("pin-align-right");
+      } else if (zone.left <= 28) {
+        pinEl.classList.add("pin-align-left");
+      }
+      if (labelEl) {
+        labelEl.textContent = zone.shortLabel;
+      }
+    }
+
+    function selectCroquisZone(zoneKey, clearRowHighlight, scheduleContextText) {
+      const zone = croquisZones[zoneKey] || croquisZones.bungalows;
+      currentCroquisZone = zoneKey;
+
+      applyPinPosition(
+        document.getElementById("croquis-pin"),
+        document.getElementById("croquis-pin-label"),
+        zone
+      );
+      applyPinPosition(
+        document.getElementById("modal-croquis-pin"),
+        document.getElementById("modal-croquis-pin-label"),
+        zone
+      );
+
+      document.querySelectorAll(".zone-pill, .croquis-hotspot").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-zone") === zoneKey);
+      });
+
+      const stepKicker = document.getElementById("croquis-zone-step");
+      const tapHintEl = document.getElementById("croquis-tap-hint");
+      const returnBtnEl = document.getElementById("croquis-return-btn");
+      const titleEl = document.getElementById("croquis-zone-title");
+      const descEl = document.getElementById("croquis-zone-desc");
+      const modalTitleEl = document.getElementById("modal-croquis-title");
+      const modalDescEl = document.getElementById("modal-croquis-desc");
+
+      if (stepKicker) {
+        stepKicker.textContent = scheduleContextText
+          ? "🗓️ " + scheduleContextText
+          : "📍 ZONA ACTIVA EN EL PLANO";
+      }
+      if (tapHintEl && returnBtnEl) {
+        if (scheduleContextText) {
+          tapHintEl.style.display = "none";
+          returnBtnEl.style.display = "inline-flex";
+        } else {
+          tapHintEl.style.display = "inline";
+          returnBtnEl.style.display = "none";
+        }
+      }
+      if (titleEl) titleEl.textContent = zone.title;
+      if (descEl) descEl.textContent = zone.desc;
+      if (modalTitleEl) modalTitleEl.textContent = zone.title;
+      if (modalDescEl) modalDescEl.textContent = zone.desc;
+
+      if (clearRowHighlight) {
+        document.querySelectorAll("#timeline-list .tl-row").forEach(r => r.classList.remove("active-step"));
+      }
+    }
+
+    function scrollBackToActiveSchedule() {
+      const activeRow = document.querySelector("#timeline-list .tl-row.active-step") || document.getElementById("timeline-list");
+      if (!activeRow) return;
+      activeRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      activeRow.classList.remove("return-flash");
+      void activeRow.offsetWidth;
+      activeRow.classList.add("return-flash");
+    }
+
+    function selectScheduleRow(rowEl, skipMobileScroll) {
+      if (!rowEl) return;
+      document.querySelectorAll("#timeline-list .tl-row").forEach(r => r.classList.remove("active-step"));
+      rowEl.classList.add("active-step");
+
+      const zoneKey = rowEl.getAttribute("data-zone") || "casa";
+      const timeEl = rowEl.querySelector(".tl-time");
+      const timeLabel = timeEl ? timeEl.textContent.trim() : "";
+
+      selectCroquisZone(zoneKey, false, timeLabel);
+
+      if (!skipMobileScroll && window.innerWidth <= 768) {
+        const stage = document.getElementById("croquis-stage");
+        if (stage) {
+          const rect = stage.getBoundingClientRect();
+          if (rect.top < 54 || rect.bottom > window.innerHeight * 0.65) {
+            stage.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+    }
+
+    function setScheduleModality(mode, btn) {
+      document.querySelectorAll(".modality-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
 
-      document.querySelectorAll("#timeline-list .tl-row").forEach(row => {
-        if (day === "all" || row.getAttribute("data-day") === day) {
+      const rows = Array.from(document.querySelectorAll("#timeline-list .tl-row"));
+      let firstVisibleRow = null;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const stay = row.getAttribute("data-stay");
+        const visible = mode === "sat" ? stay === "both" : true;
+        if (visible) {
           row.classList.remove("tl-hidden");
+          visibleCount++;
+          if (!firstVisibleRow) firstVisibleRow = row;
         } else {
           row.classList.add("tl-hidden");
+          row.classList.remove("active-step");
         }
       });
+
+      const countBadge = document.getElementById("planner-count-badge");
+      if (countBadge) {
+        countBadge.textContent = visibleCount + (visibleCount === 1 ? " momento" : " momentos");
+      }
+
+      if (firstVisibleRow) {
+        selectScheduleRow(firstVisibleRow, true);
+      }
+    }
+
+    function filterTimeline(day, btn) {
+      if (day === "sab") {
+        const satBtn = document.querySelector('.modality-btn[data-mode="sat"]');
+        setScheduleModality("sat", satBtn);
+      } else {
+        const allBtn = document.querySelector('.modality-btn[data-mode="all"]');
+        setScheduleModality("all", allBtn);
+      }
+    }
+
+    function setCroquisModalZoom(zoomVal) {
+      croquisModalZoom = Math.max(1, Math.min(2.6, Number(zoomVal) || 1));
+      const canvas = document.getElementById("croquis-zoom-canvas");
+      const badge = document.getElementById("croquis-zoom-badge");
+      if (canvas) {
+        canvas.style.width = Math.round(croquisModalZoom * 100) + "%";
+      }
+      if (badge) {
+        badge.textContent = "🔄 " + Math.round(croquisModalZoom * 100) + "%";
+      }
+    }
+
+    function adjustCroquisModalZoom(delta) {
+      setCroquisModalZoom(croquisModalZoom + delta);
+    }
+
+    function openCroquisModal() {
+      setCroquisModalZoom(1);
+      selectCroquisZone(currentCroquisZone, false);
+      openModal("croquis-modal");
+    }
+
+    function initCroquisSync() {
+      const firstRow = document.querySelector("#timeline-list .tl-row:not(.tl-hidden)");
+      if (firstRow) {
+        selectScheduleRow(firstRow, true);
+      } else {
+        selectCroquisZone("bungalows", false);
+      }
     }
 
     /* =========================================================
@@ -4815,7 +5870,7 @@
       const panelBtn = document.getElementById("dtmf-panel-toggle");
 
       if (btn) btn.classList.toggle("playing", dtmfState.isPlaying);
-      if (badge) badge.textContent = dtmfState.isPlaying ? "DtMF • Sonando" : "DtMF • Pausa";
+      if (badge) badge.textContent = dtmfState.isPlaying ? "DtMF • Sonando" : (dtmfState.audioError ? "DtMF • Sin MP3" : "DtMF • Play");
       if (panelBtn) panelBtn.textContent = dtmfState.isPlaying ? "⏸ Pausar" : "▶ Reproducir";
       if (status) {
         if (dtmfState.audioError) {
@@ -4987,6 +6042,7 @@
       if (appBootstrapped) return;
       appBootstrapped = true;
       tickCountdown();
+      initCroquisSync();
       initAvatars();
       updatePass();
       resetDeck();
